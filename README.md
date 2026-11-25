@@ -18,6 +18,8 @@ Read the finished report from the page. The Raw report panel, `pre#jsonOut` with
 
 **Fingerprint protection.** Canvas, WebGL, audio, fonts and voices are each read three times in the window and once in a same-origin iframe, and canvas and WebGL once more in a Web Worker. A solid-colour canvas and a constant audio signal act as controls. Each surface is classed as stable, randomized per session, randomized per read, blocked, or inconsistent between contexts, and only those counts and classes are sent. The Worker re-derives the class. A surface that reads differently in the window than in a worker or iframe scores `fingerprint_context_inconsistent`. Randomization is reported as `fingerprint_randomized` at 0 points, because privacy browsers randomize too.
 
+**Tracker blocking.** A hidden frame from another site writes one fixed test cookie, reads it back and deletes it, then asks `document.hasStorageAccess()`. Third-party cookies read allowed, kept per site (partitioned, as in Firefox by default) or blocked. Do Not Track comes from `navigator.doNotTrack` and the `DNT` header. Both are reported at 0 points as `third_party_cookies_blocked` and `do_not_track_on`, because privacy settings are not a bot signal. The cookie test needs a second site to frame, so it reads not measured until one is set up (see Deploy). Local runs on `127.0.0.1` frame `localhost`, which browsers treat as another site.
+
 **Behavior.** A transparent score from pointer, key, scroll, focus and frame timing. The Worker derives that score from the evidence the page posts and uses the derived score in the verdict. An optional interaction test (press Start, type one fixed phrase, press Submit; Enter or Space on either button also works) adds 15 checks of event order, click geometry, press length, key rhythm, focus and blur, and tab visibility, which stay warn-only until calibrated.
 
 ## API for scripts
@@ -44,7 +46,7 @@ curl https://tells.blowhorn.ai/api/check
 
 Open [/compare/](https://tells.blowhorn.ai/compare/) and paste or drop two files from Download JSON. The diff runs in the browser: verdict label, score and reasons, each check row's status and summary, and the flag groups the result page shows. Nothing is posted and nothing is stored. If `schema_version` is missing or the two versions differ, the page warns that scores are only comparable across the same version, and still diffs overlapping fields. A file that is not a Tells report is named as such. IP addresses, WebRTC candidates, history length, extension probe results, fingerprint hashes, GPU vendor and renderer, and font lists are omitted even when an older download still has them.
 
-The open check catalog is [`schemas/check-catalog.json`](schemas/check-catalog.json) (schema [`schemas/check-catalog.schema.json`](schemas/check-catalog.schema.json)). `catalog_version` is **1.0.5**. It lists every check row and every scored reason that already ships, including not-available rows and the 0-point `fingerprint_randomized` reason. The [/checks/changelog/](https://tells.blowhorn.ai/checks/changelog/) page records that version. `node scripts/generate-check-pages.mjs` writes the [/checks/](https://tells.blowhorn.ai/checks/) index and each catalog check page from that file. `tests/generate-check-pages.test.js` fails if a catalog check has no page, if a page drifts from the catalog, or if the index omits a check. `/checks/changelog/` and `/checks/platforms/` stay hand-written. The catalog is not a field on `/api/report`.
+The open check catalog is [`schemas/check-catalog.json`](schemas/check-catalog.json) (schema [`schemas/check-catalog.schema.json`](schemas/check-catalog.schema.json)). `catalog_version` is **1.0.6**. It lists every check row and every scored reason that already ships, including not-available rows and the 0-point `fingerprint_randomized` reason. The [/checks/changelog/](https://tells.blowhorn.ai/checks/changelog/) page records that version. `node scripts/generate-check-pages.mjs` writes the [/checks/](https://tells.blowhorn.ai/checks/) index and each catalog check page from that file. `tests/generate-check-pages.test.js` fails if a catalog check has no page, if a page drifts from the catalog, or if the index omits a check. `/checks/changelog/` and `/checks/platforms/` stay hand-written. The catalog is not a field on `/api/report`.
 
 API routes are rate limited at the Worker edge by route and client IP (30 calls a minute by default).
 
@@ -118,6 +120,7 @@ This is not a "nothing leaves your browser" checker. Scoring happens on the serv
 - The page runs its checks on load and posts the readings to `/api/report`. The Worker scores them and returns the report. Unless the visitor opts out, it also keeps a redacted copy of the report for 90 days (see below). Workers observability is off in `wrangler.json`, so there are no request logs.
 - The Worker sends the visitor's IP address, and nothing else, to ipapi.is to check for datacenter, proxy, VPN and Tor addresses. `/api/check` and `/api/report` both do this; `/api/ping` does not. Set `IP_INTEL_PROVIDER=none` to turn it off.
 - The WebRTC check asks Google's public STUN server (`stun.l.google.com`) for the browser's address, as any WebRTC page can.
+- Once a probe site is set up for the tracker-blocking check (none is yet), the page loads a hidden frame from that site. The frame writes one fixed test cookie, reads it back and deletes it, and tells the page only allowed, kept per site or blocked. Turning it on adds this to the footer.
 
 ### The reports catalog
 
@@ -188,6 +191,8 @@ The script keeps only the headers a browser sends by itself and drops the rest, 
 ## Deploy
 
 `master` deploys through `.github/workflows/deploy.yml` when the repository has `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets. Without them the workflow says so and deploys nothing. The Worker serves the `tells.blowhorn.ai` custom domain (`wrangler.json`).
+
+The tracker-blocking cookie test needs the same Worker on a second site, a different registrable domain, because any `*.blowhorn.ai` host is the same site. To turn it on, add that host as another custom domain in `wrangler.json`, map `https://tells.blowhorn.ai` to its origin in `PROBE_ORIGINS` (`public/tracker-blocking.js`), and update the footer and the Privacy section.
 
 On Cloudflare the client address always comes from `cf-connecting-ip`. Behind another proxy, set `TRUST_FORWARDED_CLIENT_IP_HEADERS=true` and `TRUSTED_PROXY_HOPS` to the number of proxies you run (default 1). The Worker then reads `X-Forwarded-For` from the right, so a client cannot choose its own rate-limit key.
 
