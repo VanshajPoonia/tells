@@ -360,7 +360,8 @@ describe("verdict card fields", () => {
         prototypeChecks: { nativeGetterFailures: ["webdriver"] },
         pluginsConsistency: { referenceMismatch: true },
         permissions: { notifications: { state: "default", permission: "default" } },
-        screen: { innerWidth: 800, innerHeight: 600, outerWidth: 0, outerHeight: 0 }
+        screen: { innerWidth: 800, innerHeight: 600, outerWidth: 0, outerHeight: 0 },
+        doNotTrack: "1"
       },
       automation: { present: ["__nightmare"], cdpSerializationSignal: true },
       tells: {
@@ -383,6 +384,7 @@ describe("verdict card fields", () => {
         }
       },
       network: { webrtc: { publicIpLeakDifferentFromServer: true }, ping: { medianMs: 900, memorySamples: [heap] } },
+      trackerBlocking: { thirdPartyCookies: { status: "blocked" } },
       behavior: {
         score: 0.1,
         summary: {

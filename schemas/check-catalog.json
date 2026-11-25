@@ -1,5 +1,5 @@
 {
-  "catalog_version": "1.0.5",
+  "catalog_version": "1.0.6",
   "checks": [
     {
       "id": "request-profile",
@@ -442,6 +442,44 @@
       ],
       "slug": "fingerprint-protection",
       "page": "/checks/fingerprint-protection/"
+    },
+    {
+      "id": "tracker-blocking",
+      "name": "Tracker blocking",
+      "group": "fingerprint",
+      "since": "master",
+      "note": "Added by the tracker-blocking work (#101). Reported, never scored.",
+      "reads": [
+        "Third-party cookies: a hidden frame from another site writes one fixed test cookie, reads it back, deletes it and asks document.hasStorageAccess(). Only the outcome leaves the frame.",
+        "Do Not Track: navigator.doNotTrack in the page and the DNT request header.",
+        "Global Privacy Control: navigator.globalPrivacyControl, shown in the details only."
+      ],
+      "rules": {
+        "pass": "Always. The result says whether third-party cookies were allowed, kept per site or blocked, and whether Do Not Track is on. Blocked means the frame could not keep the test cookie. Kept per site means it kept the cookie but reported no access to its own cookies, which is how a browser that partitions third-party cookies answers, Firefox among them by default. Neither costs points, because privacy settings are not a bot signal.",
+        "warn": null,
+        "fail": null,
+        "na": "No browser report was sent. Third-party cookies also read not measured when no probe site is set up for the page's origin."
+      },
+      "reasons": [
+        {
+          "id": "third_party_cookies_blocked",
+          "points": 0,
+          "severity": "low",
+          "since": "master",
+          "affects_row": false,
+          "note": "Scored at 0 points and severity low. It does not change the check row. Privacy settings and privacy browsers block third-party cookies."
+        },
+        {
+          "id": "do_not_track_on",
+          "points": 0,
+          "severity": "low",
+          "since": "master",
+          "affects_row": false,
+          "note": "Scored at 0 points and severity low. It does not change the check row. On when navigator.doNotTrack or the DNT header says 1."
+        }
+      ],
+      "slug": "tracker-blocking",
+      "page": "/checks/tracker-blocking/"
     },
     {
       "id": "fingerprint-surfaces",

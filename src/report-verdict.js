@@ -4,6 +4,7 @@ import { classifyStability } from "../public/fingerprint-stability.js";
 import { validateFingerprintStability } from "../public/generated/validate-fingerprint-stability.js";
 import { validateInteractionReport } from "../public/generated/validate-interaction-report.js";
 import { evaluateInteractionChecks, INTERACTION_CHECK_IDS } from "../public/interaction-checks.js";
+import { doNotTrackState, thirdPartyCookieStatus } from "../public/tracker-blocking.js";
 import { getSuspiciousProxyHeaders } from "./proxy-headers.js";
 import { HEADER_REASON_IDS } from "./server-signals.js";
 import { sameTimezone } from "./timezone.js";
@@ -76,6 +77,8 @@ export const REASON_IDS = Object.freeze([
   "canvas_error",
   "fingerprint_context_inconsistent",
   "fingerprint_randomized",
+  "third_party_cookies_blocked",
+  "do_not_track_on",
   "webrtc_public_ip_mismatch",
   "browser_edge_latency_gap",
   "performance_memory_anomaly",
@@ -374,6 +377,7 @@ export function scoreReport(
     penalize(8, "canvas_error", "low", "Canvas fingerprint failed or was blocked.", canvasError);
   }
   scoreFingerprintStability(stability, penalize);
+  if (report.client) scoreTrackerBlocking(client, server, penalize);
 
   if (network.webrtc?.publicIpLeakDifferentFromServer === true) {
     penalize(25, "webrtc_public_ip_mismatch", "high", "WebRTC exposed a public IP different from the HTTP request IP.", network.webrtc);
@@ -552,6 +556,15 @@ export function withDerivedFingerprintStability(client, stability = deriveFinger
   return { ...client, fingerprints: stability ? { ...fingerprints, stability } : fingerprints };
 }
 
+// Both reasons are info: 0 points, and they never change the Tracker blocking row.
+export function scoreTrackerBlocking(client, server, penalize) {
+  if (thirdPartyCookieStatus(client?.trackerBlocking) === "blocked") {
+    penalize(0, "third_party_cookies_blocked", "low", "A frame from another site could not keep a cookie, so third-party cookies are blocked.", client.trackerBlocking.thirdPartyCookies);
+  }
+  const dnt = doNotTrackState(client?.browser?.doNotTrack, server?.headers?.dnt);
+  if (dnt.on) penalize(0, "do_not_track_on", "low", "Do Not Track is on.", { page: dnt.page, header: dnt.header });
+}
+
 export function scoreRemoteControlTells(client, { isMobileBrowser = false } = {}, penalize) {
   const browser = client?.browser || {};
   const tells = client?.tells || {};
@@ -647,6 +660,7 @@ export function detectionMatrix(server, client) {
       { name: "Browser data", status: "checked", notes: "Navigator, screen, storage, media, permissions, and client hints." },
       { name: "Browser fingerprint", status: "checked", notes: "Canvas, WebGL, audio, fonts, and graphics capability hashes." },
       { name: "Fingerprint surfaces", status: "checked", notes: "Performance memory, resource timing, EME, speech voices, feature policy, sensor surfaces, and a capped extension discovery probe. Extension discovery is display-only, and a miss is inconclusive." },
+      { name: "Tracker blocking", status: "checked", notes: "Whether a frame from another site can keep a cookie, and the Do Not Track setting. Reported, never scored." },
       { name: "Performance memory pings", status: "checked", notes: "Heap used, heap total, and heap limit are sent with latency pings and checked for impossible values." },
       { name: "Worker consistency", status: "checked", notes: "Cross-context browser consistency checks." },
       { name: "WebRTC network clues", status: "checked", notes: "Candidate and address consistency signals." },
