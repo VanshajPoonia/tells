@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { stubSharedCards } from "./support/cards.js";
 
 // Chrome's "Block third-party cookies" setting is a profile preference, so this test launches its own profile.
+// The headless shell ignores profile preferences, so it runs full Chromium in new headless mode.
 test("with third-party cookies blocked the frame cannot keep its cookie, and the row still passes", async ({ browserName, baseURL }, testInfo) => {
   test.skip(browserName !== "chromium", "cookie_controls_mode is a Chrome preference");
   const profile = testInfo.outputPath("profile");
@@ -11,6 +12,7 @@ test("with third-party cookies blocked the frame cannot keep its cookie, and the
   writeFileSync(join(profile, "Default", "Preferences"), JSON.stringify({ profile: { cookie_controls_mode: 1 } }));
   const context = await chromium.launchPersistentContext(profile, {
     baseURL,
+    channel: "chromium",
     ...(process.env.PLAYWRIGHT_CHROMIUM_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH } : {})
   });
 
