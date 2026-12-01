@@ -14,8 +14,8 @@ The page and the Worker share one scoring module, and collectors import shared h
 
 ## A false alarm is a bug, and doubt costs nothing
 
-A placeholder or missing reading shows as not available, and inconclusive evidence such as a run with no input scores 0 points (#13, #84).
-Privacy protection is not a bot tell, so a randomized fingerprint scores 0 points because privacy browsers randomize too (#46).
+A placeholder or missing reading shows as not available, inconclusive evidence such as a run with no input scores 0 points, and a probe that finds nothing is not proof of absence (#13, #84, #137).
+Privacy protection and everyday extensions are not bot tells, so a randomized fingerprint scores 0 points because privacy browsers randomize too, and a password manager or content blocker is shown but never moves the verdict (#46, #137, #138).
 Reasons that measure the same fact share a cap, so one cause cannot dominate the score (#126).
 A new check ships warn-only and capped until real human runs calibrate it, and a weight or threshold changes only with the calibration table attached (#23, #40, #130).
 A false alarm on a real browser is fixed at its root with a regression test, as with worker `webdriver`, timezone aliases, no-input runs and touch input on phones (#13, #84, #87, #128).
@@ -25,7 +25,7 @@ A bot verdict for an automated browser is the tool working, not a defect (#9, #6
 ## Only an allow-listed record stays, and the visitor can say no
 
 Tells is not a "nothing leaves your browser" checker, and it says so: the page posts its readings to the Worker, which keeps no request logs (#2).
-By default the Worker keeps one redacted record per run for at most 90 days, and never the IP, headers, WebRTC addresses, fingerprint values, page address or referrer (#109).
+By default the Worker keeps one redacted record per run for at most 90 days, and never the IP, headers, WebRTC addresses, fingerprint values, page address, referrer or the extensions the page found (#109, #138).
 A visitor opts out from the footer, the page address or the CLI, and turning the footer setting off deletes the stored row of the run already posted (#109).
 Storage stays inside half of a free allowance, an unreadable budget writes nothing, and a test fails on any new storage binding (#109).
 The footer names every outside service that sees the visit, and it changes with the README privacy section in the same change as the behavior they describe (#2, #6, #8).
@@ -48,23 +48,23 @@ The result leads with a word, then the score as N / 100, then what was flagged (
 Each check row says in plain language what Tells saw, and raw values and API names stay in the expanded details (#7, #30).
 Status reads from symbol and shape as well as colour, at WCAG AA in both themes (#7, #30).
 Every check has a page that says what it reads and how its result is decided, and the methodology invites a visitor to change a score or add a check (#10, #59, #129).
-Claims about other platforms are labelled vendor, reported or inference, and gaps are named rather than smoothed over (#10).
+Claims about other platforms are labelled vendor, reported or inference, and gaps are named rather than smoothed over, as when the extensions panel says what a page cannot see (#10, #137).
 Insights cards carry their sample size and window and say they are a sample of visitors, and a burst day cannot move a card (#110, #131).
 Pages fit a phone screen without sideways scrolling (#6, #7, #10).
 
 ## A Blowhorn product, built like one
 
-Tells wears the Blowhorn design system and voice with the header and footer of blowhorn.ai, and links the shared card styles and Major Blowhorn art instead of keeping its own copy (#2, #6, #30, #32).
+Tells wears the Blowhorn design system, voice, lockup and footer, keeps its header nav to its own pages, and links the shared card styles and Major Blowhorn art instead of keeping its own copy (#2, #6, #30, #32, #140).
 No card, panel or callout draws a one-edge stripe, and neighbouring cards never share a variant (#24, #30).
 Support and source routes point at Blowhorn, not at Layer5 or Meshery, and a test holds the source links on `blowhorn-ai/tells` (#17, #28, #58, #63).
 
 ## Scope
 
 Findings describe this browser, this network and this moment, and a report is not a verdict about a person, a product or another website's defences (#9).
-Tells is not a fingerprint database: no stored report or published fixture keeps a per-device identifier (#45, #109).
+Tells is not a fingerprint database: no stored report or published fixture keeps a per-device identifier, and the extension probe list stays a short capped allow-list, never a store crawl or another site's detector list (#45, #109, #137).
 The check catalog is documentation, not a field on `/api/report`, and CI stays one workflow (#52, #68, #71).
 Blowhorn's desktop diagnostics and internal detector runner are out of scope, and Tells owes them only a stable read path (#41, #42, #67).
 Every commit carries a DCO sign-off, and unsigned work is replayed signed rather than merged as is (#23).
 
 A change aligns when it makes a verdict more honest or better explained, fixes a false alarm on a real browser at its root, catches a new automation or spoofing tell from evidence the Worker derives, sends or keeps less about the visitor, or tightens the published contract with a test that holds it.
-A change should be resisted when it trusts a value the page claims, scores doubt or privacy protection as a bot tell, keeps a field outside the redacted record or ignores an opt-out, adds an outside service the footer does not name, changes scoring without calibration, changes a published shape without a version, copies shared Blowhorn code or assets, or turns a report into a verdict about a person or a product.
+A change should be resisted when it trusts a value the page claims, scores doubt, privacy protection or an everyday extension as a bot tell, keeps a field outside the redacted record or ignores an opt-out, adds an outside service the footer does not name, changes scoring without calibration, changes a published shape without a version, copies shared Blowhorn code or assets, or turns a report into a verdict about a person or a product.
