@@ -1,4 +1,155 @@
 {
   "schemaVersion": 1,
-  "fixtures": []
+  "fixtures": [
+    {
+      "id": "playwright-chromium-156-linux",
+      "file": "playwright-chromium-156-linux.json",
+      "kind": "automation",
+      "browser": {
+        "name": "Chromium",
+        "version": "156.0.8078.4"
+      },
+      "os": {
+        "name": "Linux",
+        "version": "x86_64"
+      },
+      "privacySettings": [],
+      "capturedOn": "2026-12-01",
+      "redaction": {
+        "droppedHeaders": [
+          "connection",
+          "content-length",
+          "content-type",
+          "host",
+          "origin",
+          "referer",
+          "x-tells-run"
+        ],
+        "removedFields": [
+          "client.browser.historyLength",
+          "client.surfaces.extensions",
+          "client.network.webrtc.candidates",
+          "client.network.webrtc.mdnsHosts",
+          "client.network.webrtc.privateIps",
+          "client.network.webrtc.publicIps",
+          "client.fingerprints.audio.hash",
+          "client.fingerprints.audio.sum",
+          "client.fingerprints.canvas.dataUrlLength",
+          "client.fingerprints.canvas.hash",
+          "client.fingerprints.cssMedia.hash",
+          "client.fingerprints.cssMedia.values",
+          "client.fingerprints.fonts.count",
+          "client.fingerprints.fonts.detected",
+          "client.fingerprints.fonts.hash",
+          "client.fingerprints.webgl.extensions",
+          "client.fingerprints.webgl.extensionsHash",
+          "client.fingerprints.webgl.fingerprintHash",
+          "client.fingerprints.webgl.params",
+          "client.fingerprints.webgl.webgl2",
+          "client.fingerprints.webgpu.adapter",
+          "client.page.referrer"
+        ]
+      }
+    },
+    {
+      "id": "puppeteer-chromium-156-linux",
+      "file": "puppeteer-chromium-156-linux.json",
+      "kind": "automation",
+      "browser": {
+        "name": "Chromium",
+        "version": "156.0.8078.4"
+      },
+      "os": {
+        "name": "Linux",
+        "version": "x86_64"
+      },
+      "privacySettings": [],
+      "capturedOn": "2026-12-01",
+      "redaction": {
+        "droppedHeaders": [
+          "connection",
+          "content-length",
+          "content-type",
+          "host",
+          "origin",
+          "referer",
+          "x-tells-run"
+        ],
+        "removedFields": [
+          "client.browser.historyLength",
+          "client.surfaces.extensions",
+          "client.network.webrtc.candidates",
+          "client.network.webrtc.mdnsHosts",
+          "client.network.webrtc.privateIps",
+          "client.network.webrtc.publicIps",
+          "client.fingerprints.audio.hash",
+          "client.fingerprints.audio.sum",
+          "client.fingerprints.canvas.dataUrlLength",
+          "client.fingerprints.canvas.hash",
+          "client.fingerprints.cssMedia.hash",
+          "client.fingerprints.cssMedia.values",
+          "client.fingerprints.fonts.count",
+          "client.fingerprints.fonts.detected",
+          "client.fingerprints.fonts.hash",
+          "client.fingerprints.webgl.extensions",
+          "client.fingerprints.webgl.extensionsHash",
+          "client.fingerprints.webgl.fingerprintHash",
+          "client.fingerprints.webgl.params",
+          "client.fingerprints.webgl.webgl2",
+          "client.fingerprints.webgpu.adapter",
+          "client.page.referrer"
+        ]
+      }
+    },
+    {
+      "id": "selenium-chromium-156-linux",
+      "file": "selenium-chromium-156-linux.json",
+      "kind": "automation",
+      "browser": {
+        "name": "Chromium",
+        "version": "156.0.8078.4"
+      },
+      "os": {
+        "name": "Linux",
+        "version": "x86_64"
+      },
+      "privacySettings": [],
+      "capturedOn": "2026-12-01",
+      "redaction": {
+        "droppedHeaders": [
+          "connection",
+          "content-length",
+          "content-type",
+          "host",
+          "origin",
+          "referer",
+          "x-tells-run"
+        ],
+        "removedFields": [
+          "client.browser.historyLength",
+          "client.surfaces.extensions",
+          "client.network.webrtc.candidates",
+          "client.network.webrtc.mdnsHosts",
+          "client.network.webrtc.privateIps",
+          "client.network.webrtc.publicIps",
+          "client.fingerprints.audio.hash",
+          "client.fingerprints.audio.sum",
+          "client.fingerprints.canvas.dataUrlLength",
+          "client.fingerprints.canvas.hash",
+          "client.fingerprints.cssMedia.hash",
+          "client.fingerprints.cssMedia.values",
+          "client.fingerprints.fonts.count",
+          "client.fingerprints.fonts.detected",
+          "client.fingerprints.fonts.hash",
+          "client.fingerprints.webgl.extensions",
+          "client.fingerprints.webgl.extensionsHash",
+          "client.fingerprints.webgl.fingerprintHash",
+          "client.fingerprints.webgl.params",
+          "client.fingerprints.webgl.webgl2",
+          "client.fingerprints.webgpu.adapter",
+          "client.page.referrer"
+        ]
+      }
+    }
+  ]
 }
