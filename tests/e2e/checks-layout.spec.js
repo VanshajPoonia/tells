@@ -302,4 +302,32 @@ test.describe("independent panel controls", () => {
     await expect(expandAll).toBeDisabled();
     await expect(collapseAll).toBeEnabled();
   });
+
+  test("a bulk button that becomes disabled stays live so the cursor updates in place", async ({ page }) => {
+    const collapseAll = page.locator("#collapseAllBtn");
+
+    // Click with the pointer resting on the button, so it disables under the pointer.
+    await collapseAll.hover();
+    await collapseAll.click();
+
+    // aria-disabled, not the disabled property: a natively disabled button stops
+    // receiving pointer events, so the browser keeps the old hand cursor until the
+    // pointer moves.
+    await expect(collapseAll).toHaveAttribute("aria-disabled", "true");
+    await expect(collapseAll).not.toHaveAttribute("disabled", /.*/);
+    await expect(collapseAll).toBeDisabled();
+    expect(await collapseAll.evaluate((el) => getComputedStyle(el).cursor)).toBe("not-allowed");
+
+    // A click that reaches the disabled button does nothing.
+    await collapseAll.dispatchEvent("click");
+    for (const selector of diagnosticPanels) {
+      await expect(page.locator(selector)).not.toHaveAttribute("open", "");
+    }
+    await expect(collapseAll).toHaveAttribute("aria-disabled", "true");
+
+    // The other button is enabled again and shows the pointer cursor.
+    const expandAll = page.locator("#expandAllBtn");
+    await expect(expandAll).toHaveAttribute("aria-disabled", "false");
+    expect(await expandAll.evaluate((el) => getComputedStyle(el).cursor)).not.toBe("not-allowed");
+  });
 });

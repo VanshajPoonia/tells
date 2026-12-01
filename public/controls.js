@@ -41,20 +41,31 @@ export function setupButtons(state, runChecks, setStatus) {
   const panels = [...document.querySelectorAll(".panel-grid > details.panel")];
   const expandAllBtn = $("#expandAllBtn");
   const collapseAllBtn = $("#collapseAllBtn");
+  // These buttons use aria-disabled and not the disabled property. A natively
+  // disabled button stops receiving pointer events, so a pointer resting on it
+  // keeps the previous hand cursor until it moves. aria-disabled keeps the
+  // element live, so the not-allowed cursor shows at once (styles.css styles
+  // it like :disabled), and the click handlers below ignore the click.
+  function setBulkButtonDisabled(button, disabled) {
+    if (button) button.setAttribute("aria-disabled", String(disabled));
+  }
+
   function updatePanelButtons() {
     const allExpanded = panels.every((panel) => panel.open);
     const allCollapsed = panels.every((panel) => !panel.open);
 
-    if (expandAllBtn) expandAllBtn.disabled = allExpanded;
-    if (collapseAllBtn) collapseAllBtn.disabled = allCollapsed;
+    setBulkButtonDisabled(expandAllBtn, allExpanded);
+    setBulkButtonDisabled(collapseAllBtn, allCollapsed);
   }
 
   expandAllBtn?.addEventListener("click", () => {
+    if (expandAllBtn.getAttribute("aria-disabled") === "true") return;
     panels.forEach((panel) => { panel.open = true; });
     updatePanelButtons();
   });
 
   collapseAllBtn?.addEventListener("click", () => {
+    if (collapseAllBtn.getAttribute("aria-disabled") === "true") return;
     panels.forEach((panel) => { panel.open = false; });
     updatePanelButtons();
   });

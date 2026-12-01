@@ -707,12 +707,12 @@ button {
   border-color: transparent;
 }
 
-.button-primary:hover:not(:disabled),
-.actions > button:first-child:hover:not(:disabled) {
+.button-primary:hover:not(:disabled):not([aria-disabled="true"]),
+.actions > button:first-child:hover:not(:disabled):not([aria-disabled="true"]) {
   background-color: var(--teal-shade);
 }
 
-button:hover:not(:disabled),
+button:hover:not(:disabled):not([aria-disabled="true"]),
 .site-cta:hover {
   border-color: var(--line-strong);
 }
@@ -724,6 +724,7 @@ button:focus-visible,
 }
 
 button:disabled,
+button[aria-disabled="true"],
 input:disabled {
   opacity: 0.46;
   cursor: not-allowed;
