@@ -5,6 +5,7 @@ import { buildInteractionReport, INTERACTION_PHRASE } from "./collect-interactio
 import { collectNetwork } from "./collect-network.js";
 import { collectSurfaceIndicators } from "./collect-surfaces.js";
 import { collectTells, probePrototypeLies } from "./collect-tells.js";
+import { collectTrackerBlocking } from "./collect-tracker-blocking.js";
 import { collectWorkers } from "./collect-workers.js";
 import { $ } from "./dom.js";
 import { renderCrowd } from "./crowd.js";
@@ -33,12 +34,13 @@ export async function runChecks(state) {
     const browser = await collectBrowser();
     const automation = collectAutomationSignals();
 
-    const [workers, fingerprints, stability, network, surfaces] = await Promise.all([
+    const [workers, fingerprints, stability, network, surfaces, trackerBlocking] = await Promise.all([
       collectWorkers(),
       collectFingerprints(),
       collectFingerprintStability().catch(() => null),
       collectNetwork(state),
-      collectSurfaceIndicators(state)
+      collectSurfaceIndicators(state),
+      collectTrackerBlocking().catch(() => ({ thirdPartyCookies: { status: "failed" } }))
     ]);
 
     const client = {
@@ -50,6 +52,7 @@ export async function runChecks(state) {
       fingerprints: stability ? { ...fingerprints, stability } : fingerprints,
       surfaces,
       network,
+      trackerBlocking,
       consistency: computeConsistency(browser, workers, network),
       behavior: computeBehavior(state),
       interaction: state.interaction.report || notTakenInteraction()

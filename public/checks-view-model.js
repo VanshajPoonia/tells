@@ -2,6 +2,7 @@ import { buildExtensionInsights, extensionMethodLabel } from "./extension-insigh
 import { STABILITY_SURFACES } from "./fingerprint-stability.js";
 import { INTERACTION_CHECK_IDS } from "./interaction-checks.js";
 import { buildWebRtcComparison, buildWorkerConsistencyRows } from "./report-view-model.js";
+import { doNotTrackState, thirdPartyCookieStatus } from "./tracker-blocking.js";
 
 // One row per check: what was observed, and a pass/warn/fail/n.a. status taken from
 // the reasons the server scored against that check.
@@ -144,6 +145,26 @@ export const CHECKS = [
     observe: ({ client }) => {
       const stability = client.fingerprints.stability;
       return join(STABILITY_SURFACES.filter((surface) => stability[surface]).map((surface) => `${surface} ${stability[surface].classification.replaceAll("_", " ")}`));
+    }
+  },
+  {
+    name: "Tracker blocking",
+    group: "fingerprint",
+    // Info only: blocked third-party cookies and Do Not Track name themselves in the result and cost nothing.
+    pass: ({ client, server }) => trackerPassSummary(client, server),
+    slug: "tracker-blocking",
+    reasons: [],
+    available: ({ client }) => Boolean(client?.browser),
+    observe: ({ client, server }) => {
+      const cookies = client.trackerBlocking?.thirdPartyCookies;
+      const dnt = doNotTrackState(client.browser.doNotTrack, server?.headers?.dnt);
+      const gpc = client.browser.globalPrivacyControl;
+      return join([
+        `third-party cookies ${thirdPartyCookieStatus(client.trackerBlocking).replaceAll("_", " ")}`,
+        typeof cookies?.storageAccess === "boolean" ? `storage access ${cookies.storageAccess}` : null,
+        `DNT ${dnt.page ?? "unset"}${dnt.header ? `, header ${dnt.header}` : ""}`,
+        typeof gpc === "boolean" ? `GPC ${gpc ? "on" : "off"}` : null
+      ]);
     }
   },
   {
@@ -401,6 +422,8 @@ export const REASON_PLAIN = {
   canvas_error: "Canvas drawing blocked or failed",
   fingerprint_context_inconsistent: "Fingerprint differs between the page and a worker",
   fingerprint_randomized: "Fingerprint randomized, as privacy browsers do",
+  third_party_cookies_blocked: "Third-party cookies blocked, as privacy settings do",
+  do_not_track_on: "Do Not Track is on",
   webrtc_public_ip_mismatch: "WebRTC address differs from the request",
   browser_edge_latency_gap: "Timing disagrees with the connection",
   performance_memory_anomaly: "Heap readings look impossible",
@@ -503,6 +526,20 @@ function shortRenderer(renderer) {
 }
 
 const STABILITY_WORDS = { canvas: "canvas", webgl: "WebGL", audio: "audio", fonts: "fonts", voices: "voices" };
+
+const THIRD_PARTY_COOKIE_WORDS = {
+  allowed: "Third-party cookies allowed",
+  partitioned: "Third-party cookies kept per site",
+  blocked: "Third-party cookies blocked",
+  not_measured: "Third-party cookies not measured",
+  failed: "Third-party cookies not measured"
+};
+
+function trackerPassSummary(client, server) {
+  const cookies = THIRD_PARTY_COOKIE_WORDS[thirdPartyCookieStatus(client?.trackerBlocking)];
+  const dnt = doNotTrackState(client?.browser?.doNotTrack, server?.headers?.dnt);
+  return `${cookies}, Do Not Track ${dnt.on ? "on" : "off"}`;
+}
 
 function stabilityPassSummary(stability) {
   const named = (classes) => STABILITY_SURFACES.filter((surface) => classes.includes(stability[surface]?.classification)).map((surface) => STABILITY_WORDS[surface]);

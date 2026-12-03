@@ -120,6 +120,8 @@ const triggers = {
   canvas_error: () => reason({}, quietClient({ fingerprints: { canvas: { error: "blocked" } } }), "canvas_error"),
   fingerprint_context_inconsistent: () => reason({}, quietClient({ fingerprints: { stability: { canvas: stability({ workerMatch: false }) } } }), "fingerprint_context_inconsistent"),
   fingerprint_randomized: () => reason({}, quietClient({ fingerprints: { stability: { canvas: stability({ distinct: 3 }) } } }), "fingerprint_randomized"),
+  third_party_cookies_blocked: () => reason({}, quietClient({ trackerBlocking: { thirdPartyCookies: { status: "blocked", storageAccess: false } } }), "third_party_cookies_blocked"),
+  do_not_track_on: () => reason({}, quietClient({ browser: { doNotTrack: "1" } }), "do_not_track_on"),
   performance_memory_anomaly: () => reason({}, quietClient({
     network: { ping: { memorySamples: [{ supported: true, t: 1, usedJSHeapSize: 20, totalJSHeapSize: 10, jsHeapSizeLimit: 256 * 1024 * 1024, usedRatio: 0.5 }] } }
   }), "performance_memory_anomaly"),
