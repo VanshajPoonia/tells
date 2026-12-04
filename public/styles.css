@@ -76,6 +76,29 @@
 
 .card-dispatch { color-scheme: dark; }
 
+/* The paper card is cream in both themes (cards.css), so it carries the light
+   token set for its subtree, the mirror of the dispatch card above. cards.css
+   already resets --ink and --ink-muted inside it, but not --ink-soft or the
+   status colours: without this block a dark-theme h3 keeps the pale
+   --ink-soft (#D9DFDC) on cream, about 1.3:1. The legacy aliases are restated
+   so they resolve against the paper ink, not the page ink. */
+.card-paper {
+  color-scheme: light;
+  --ink: var(--near-black);
+  --ink-soft: #3C494F;
+  --ink-muted: var(--charcoal);
+  --link: var(--teal-deep);
+  --subtle: #5B6A70;
+  --good: #00756A;
+  --warn: #8A6C00;
+  --warn-ink: #6E5600;
+  --bad: #C42B3C;
+  --accent: var(--teal-deep);
+  --accent-2: var(--warn);
+  --text: var(--ink);
+  --muted: var(--ink-muted);
+}
+
 @media (prefers-color-scheme: light) {
   :root {
     --surface: #FFFFFF;
