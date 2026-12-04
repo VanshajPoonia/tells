@@ -16,11 +16,13 @@ The page and the Worker share one scoring module, and collectors import shared h
 
 A placeholder or missing reading shows as not available, inconclusive evidence such as a run with no input scores 0 points, and a probe that finds nothing is not proof of absence (#13, #84, #137).
 Privacy protection and everyday extensions are not bot tells, so a randomized fingerprint scores 0 points because privacy browsers randomize too, and a password manager or content blocker is shown but never moves the verdict (#46, #137, #138).
+Blocking trackers is a privacy choice too, so a blocked tracker is reported as info and never costs points (#145).
 Reasons that measure the same fact share a cap, so one cause cannot dominate the score (#126).
 A new check ships warn-only and capped until real human runs calibrate it, and a weight or threshold changes only with the calibration table attached (#23, #40, #130).
 A false alarm on a real browser is fixed at its root with a regression test, as with worker `webdriver`, timezone aliases, no-input runs and touch input on phones (#13, #84, #87, #128).
 The verdict words never contradict the evidence, so one high-severity finding caps the verdict at suspicious (#84).
 A bot verdict for an automated browser is the tool working, not a defect (#9, #67).
+Redacted reports from stock Playwright, Puppeteer and Selenium are kept as fixtures, and a test fails if Tells stops catching them (#142).
 
 ## Only an allow-listed record stays, and the visitor can say no
 
@@ -46,10 +48,11 @@ Releases publish without a stored token and never republish or downgrade a versi
 
 The result leads with a word, then the score as N / 100, then what was flagged (#30).
 Each check row says in plain language what Tells saw, and raw values and API names stay in the expanded details (#7, #30).
-Status reads from symbol and shape as well as colour, at WCAG AA in both themes (#7, #30).
+Status reads from symbol and shape as well as colour, at WCAG AA in both themes, and a contrast test holds each card's text on its own fill (#7, #30, #148).
 Every check has a page that says what it reads and how its result is decided, and the methodology invites a visitor to change a score or add a check (#10, #59, #129).
 Claims about other platforms are labelled vendor, reported or inference, and gaps are named rather than smoothed over, as when the extensions panel says what a page cannot see (#10, #137).
 Insights cards carry their sample size and window and say they are a sample of visitors, and a burst day cannot move a card (#110, #131).
+The Insights tell cards count only reasons that score points, so a 0-point privacy reason never shows up there as a tell (#147).
 Pages fit a phone screen without sideways scrolling (#6, #7, #10).
 
 ## A Blowhorn product, built like one
