@@ -4,7 +4,7 @@
 // follow the clock, not traffic: at most a few a day per hour with data, against a 500,000 a month budget.
 
 import { BUDGET, computeMode, keepRaw, retentionDays } from "./report-budget.js";
-import { readUsage } from "./report-catalog.js";
+import { INFO_REASONS, readUsage } from "./report-catalog.js";
 
 // Rows per atomic batch, and batches per invocation. One batch is one D1 transaction.
 const CHUNK = 250;
@@ -41,7 +41,7 @@ export function aggregateRow(row, bump) {
   if (Number.isFinite(row.score)) bump(day, "score", String(Math.min(9, Math.max(0, Math.floor(row.score / 10)))));
   const reasons = [...new Set(parseList(row.reasons).map((reason) => reason?.id).filter(Boolean))].sort();
   for (const id of reasons) bump(day, "reason", id);
-  const top = reasons.slice(0, 6);
+  const top = reasons.filter((id) => !INFO_REASONS.has(id)).slice(0, 6);
   for (let i = 0; i < top.length; i += 1) {
     for (let j = i + 1; j < top.length; j += 1) bump(day, "pair", `${top[i]}|${top[j]}`);
   }

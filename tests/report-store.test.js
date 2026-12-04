@@ -203,6 +203,19 @@ describe("compaction", () => {
     aggregateRow({ received_day: "2026-11-25", classification: "x", reasons: "not json", detections: "[]", score: 101 }, (...a) => seen.push(a.join(":")));
     expect(seen).toContain("2026-11-25:score:9");
   });
+
+  it("builds a run's pairs from its scoring reasons only", () => {
+    const seen = [];
+    const info = ["behavior_no_input", "do_not_track_on", "fingerprint_randomized"];
+    const tells = ["ip_abuser", "ip_crawler", "ip_datacenter", "ip_proxy", "ip_tor", "ip_vpn"];
+    const reasons = JSON.stringify([...info, ...tells].map((id) => ({ id })));
+    aggregateRow({ received_day: "2026-11-25", classification: "likely_bot", reasons, detections: "[]" }, (...a) => seen.push(a.join(":")));
+    const pairs = seen.filter((s) => s.includes(":pair:"));
+    // Every reason is still counted, but the six pair slots go to the tells.
+    expect(seen.filter((s) => s.includes(":reason:"))).toHaveLength(9);
+    expect(pairs).toHaveLength(15);
+    expect(pairs.some((p) => info.some((id) => p.includes(id)))).toBe(false);
+  });
 });
 
 describe("prune and total", () => {
