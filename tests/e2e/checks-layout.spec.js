@@ -153,6 +153,25 @@ for (const colorScheme of ["dark", "light"]) {
         expect(text.length).toBeGreaterThan(5);
         for (const item of text) expect(item.ratio, `${item.selector} "${item.text}"`).toBeGreaterThanOrEqual(4.5);
       });
+
+      test("text inside a paper card stays legible", async ({ page }) => {
+        // cards.css paints the paper card cream with near-black ink in both themes; stand in for
+        // those two properties only (the rest of the card comes from the page's own tokens). The
+        // contribute heading is an h3, whose --ink-soft must come from the paper card's light
+        // token set, not the dark page's pale one.
+        await page.addInitScript(() => {
+          document.addEventListener("DOMContentLoaded", () => {
+            const style = document.createElement("style");
+            style.textContent = ".card-paper { background: #FFF6E0; color: #1E2117; }";
+            document.head.append(style);
+          });
+        });
+        await page.goto("/checks/");
+        const text = await page.evaluate(contrastOf, [".card-paper h2", ".card-paper h3", ".card-paper p", ".card-paper a"]);
+        expect(text.length).toBeGreaterThan(5);
+        expect(text.some((item) => item.text.startsWith("Think the test is wrong"))).toBe(true);
+        for (const item of text) expect(item.ratio, `${item.selector} "${item.text}"`).toBeGreaterThanOrEqual(4.5);
+      });
     });
   }
 }
