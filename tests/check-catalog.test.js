@@ -235,6 +235,15 @@ describe("check catalog", () => {
     }
   });
 
+  it("maps each launch flag to reasons the Worker scores", () => {
+    const flags = catalog.checks.flatMap((check) => check.launch_flags || []);
+    expect(flags.length).toBeGreaterThan(0);
+    for (const flag of flags) {
+      expect(flag.reasons.every((id) => REASON_IDS.includes(id)), flag.flag).toBe(true);
+      expect(flag.coverage === "not_detectable" ? flag.reasons.length === 0 : flag.reasons.length > 0, flag.flag).toBe(true);
+    }
+  });
+
   it("names catalog 1.0.0 on the checks changelog", () => {
     const page = readFileSync(new URL("../public/checks/changelog/index.html", import.meta.url), "utf8");
     expect(page).toContain(catalog.catalog_version);
