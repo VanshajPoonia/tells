@@ -715,7 +715,90 @@
         }
       ],
       "slug": "remote-control-tells",
-      "page": "/checks/remote-control-tells/"
+      "page": "/checks/remote-control-tells/",
+      "launch_flags": [
+        {
+          "flag": "--enable-automation",
+          "coverage": "direct",
+          "reasons": [
+            "navigator_webdriver",
+            "infobar_band"
+          ],
+          "how": "Sets navigator.webdriver, scored as navigator_webdriver on Browser data, a decisive fail. Chrome also shows its \"controlled by automated test software\" bar, which reads as infobar_band."
+        },
+        {
+          "flag": "--headless",
+          "coverage": "indirect",
+          "reasons": [
+            "client_headless_user_agent"
+          ],
+          "how": "The old headless mode puts HeadlessChrome in the User-Agent, scored as client_headless_user_agent on Browser data, a decisive fail. There is no window, so there is no infobar to measure."
+        },
+        {
+          "flag": "--headless=new",
+          "coverage": "indirect",
+          "reasons": [
+            "client_headless_user_agent"
+          ],
+          "how": "The new headless mode often sends a normal Chrome User-Agent, so the HeadlessChrome marker can miss. Other headless surfaces such as window.chrome are tracked in #96. There is no window, so there is no infobar."
+        },
+        {
+          "flag": "--remote-debugging-port",
+          "coverage": "indirect",
+          "reasons": [
+            "cdp_serialization_signal"
+          ],
+          "how": "cdp_serialization_signal trips only while a DevTools client serializes console arguments, and Chrome 137 and later never fire its getter. A port or a pipe with no client shows no bar."
+        },
+        {
+          "flag": "--remote-debugging-pipe",
+          "coverage": "indirect",
+          "reasons": [
+            "cdp_serialization_signal"
+          ],
+          "how": "The same as --remote-debugging-port: only the CDP probe can see a client that serializes console arguments."
+        },
+        {
+          "flag": "--disable-blink-features=AutomationControlled",
+          "coverage": "indirect",
+          "reasons": [
+            "infobar_band"
+          ],
+          "how": "Hides navigator.webdriver without a script patch, so webdriver_getter_patched and webdriver_own_property stay quiet. Chrome shows its unsupported command-line flag bar, which reads as infobar_band."
+        },
+        {
+          "flag": "--no-sandbox",
+          "coverage": "indirect",
+          "reasons": [
+            "infobar_band"
+          ],
+          "how": "Chrome shows its unsupported command-line flag bar, which reads as infobar_band. Measured on Chrome 158 for macOS."
+        },
+        {
+          "flag": "--silent-debugger-extension-api",
+          "coverage": "not_detectable",
+          "reasons": [],
+          "how": "Shows no bar on Chrome 158 for macOS, and it hides the debugger bar, so infobar_appeared cannot see an attach."
+        },
+        {
+          "flag": "--disable-infobars",
+          "coverage": "not_detectable",
+          "reasons": [],
+          "how": "Deprecated. Chrome 158 shows no bar for it, and nothing a page can read changes."
+        },
+        {
+          "flag": "--load-extension",
+          "coverage": "not_detectable",
+          "reasons": [],
+          "how": "Google Chrome 137 and later ignore it, and Chrome 158 loaded nothing from it in testing. Extension probes name only known extensions, so a generic helper extension is never a fail."
+        },
+        {
+          "flag": "--user-data-dir",
+          "coverage": "not_detectable",
+          "reasons": [],
+          "how": "Nothing a page can read. Every measurement here ran with its own profile and showed no bar."
+        }
+      ]
     },
     {
       "id": "behavioural-classification",
