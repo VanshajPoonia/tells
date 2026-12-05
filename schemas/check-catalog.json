@@ -1,5 +1,5 @@
 {
-  "catalog_version": "1.0.6",
+  "catalog_version": "1.0.7",
   "checks": [
     {
       "id": "request-profile",
@@ -622,11 +622,12 @@
         "Whether everyday native functions (Function.prototype.toString, permissions.query) have been replaced by script",
         "Whether Function.prototype.toString and the navigator.webdriver, languages, and plugins getters agree across the page, a same-origin iframe, a Web Worker, and a Service Worker",
         "Input event trust: scripted events anywhere on the page, the interaction test's typing and clicks included, and events while the document is hidden or unfocused",
-        "Impossible window geometry (a zero outer size)"
+        "Impossible window geometry (a zero outer size)",
+        "Window geometry when the page loads and on every resize: how much shorter the page is than the window, to spot a Chrome infobar such as the unsupported command-line flag bar"
       ],
       "rules": {
         "pass": "No machinery found and no patch seams showing.",
-        "warn": "The CDP probe tripped, everyday functions were replaced by script, Function.prototype.toString or a navigator getter disagrees across contexts, or trusted input arrived while the page lacked focus.",
+        "warn": "The CDP probe tripped, everyday functions were replaced by script, Function.prototype.toString or a navigator getter disagrees across contexts, or trusted input arrived while the page lacked focus, or the page is one Chrome infobar shorter than the window.",
         "fail": "Driver globals or document keys found, scripted input, input into a hidden page, a zero-size window, or evidence the webdriver flag was hidden by patching. These are the most specific findings in the whole report.",
         "na": "Remote-control readings were not collected in this run."
       },
@@ -697,6 +698,20 @@
           "points": 25,
           "severity": "high",
           "since": "v0.2.0"
+        },
+        {
+          "id": "infobar_band",
+          "points": 0,
+          "severity": "low",
+          "since": "master",
+          "note": "Info for now: 0 points and low, so the row warns without costing points while the false-alarm rate is unknown. Judged on Google Chrome and Chromium for macOS, on the reading taken when the page loads, and only when the outer and inner widths are equal (no page zoom, side panel or side DevTools). It matches a gap of 143 or 177 px between the window and the page: one 56 px infobar over the 87 px tab strip and toolbar, or over the 121 px toolbar with the bookmarks bar, as measured on Chrome 158. Chrome's own prompts, such as the default browser bar, are infobars too, which is why it stays info."
+        },
+        {
+          "id": "infobar_appeared",
+          "points": 0,
+          "severity": "low",
+          "since": "master",
+          "note": "Info for now: 0 points and low. Judged on Google Chrome and Chromium on any desktop platform. It matches a resize where the page lost 56 px of height while the window size, the page width and the zoom stayed the same. A bar that goes away is kept in the data but not scored, because people close Chrome's prompts. It is meant for the debugger bar that opens when an extension calls chrome.debugger.attach. An attach on Chrome 158 for macOS showed no bar in testing, so that case is not confirmed on current Chrome."
         }
       ],
       "slug": "remote-control-tells",
