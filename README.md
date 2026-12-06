@@ -176,7 +176,7 @@ No two cards that sit next to each other share a variant. The result page's deta
 
 ## Known-good corpus
 
-`tests/e2e/fixtures/captures/` holds real reports from privacy-hardened browsers and stock automation tools. `tests/e2e/known-good-browsers.spec.js` posts each one to `/api/report` again. A `human` capture must stay `likely_human` with none of `disallowedKnownGoodReasonIds`, and an `automation` capture must come out `likely_bot`. The synthetic reports in `tests/e2e/fixtures/known-good-browsers.js` stay alongside them.
+`tests/e2e/fixtures/captures/` holds real reports from privacy-hardened browsers and stock automation tools. `tests/e2e/known-good-browsers.spec.js` posts each one to `/api/report` again. A `human` capture must stay `likely_human` with none of `disallowedKnownGoodReasonIds`, and an `automation` capture must come out `likely_bot`, unless its manifest entry sets `expectedClassification` (`suspicious` or `likely_human`, from `--expected`). That records a tool Tells does not catch yet and pins today's verdict, so the test fails once a check starts catching it. The synthetic reports in `tests/e2e/fixtures/known-good-browsers.js` stay alongside them.
 
 To add one, run the checks in that browser, press Download JSON, then:
 

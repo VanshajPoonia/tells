@@ -3,6 +3,8 @@
 //   node scripts/capture-fixture.mjs report.json --id brave-1-73-macos-15 --kind human \
 //     --browser Brave --browser-version 1.73 --os macOS --os-version 15.1 \
 //     --privacy "Shields: block fingerprinting (strict)"
+//
+// For an automation tool that Tells does not catch yet, add --expected suspicious or --expected likely_human.
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -110,11 +112,12 @@ export function redactClient(original) {
   return { client, removedFields };
 }
 
-export function buildManifestEntry({ id, kind, browser, browserVersion, os, osVersion, privacy = [], captured }, redaction) {
+export function buildManifestEntry({ id, kind, browser, browserVersion, os, osVersion, privacy = [], captured, expected }, redaction) {
   return {
     id,
     file: `${id}.json`,
     kind,
+    ...(expected ? { expectedClassification: expected } : {}),
     browser: { name: browser, version: browserVersion },
     os: { name: os, version: osVersion },
     privacySettings: privacy,
@@ -147,7 +150,8 @@ function main(argv) {
       os: { type: "string" },
       "os-version": { type: "string" },
       privacy: { type: "string", multiple: true },
-      captured: { type: "string" }
+      captured: { type: "string" },
+      expected: { type: "string" }
     }
   });
   if (positionals.length !== 1) throw new Error("Usage: node scripts/capture-fixture.mjs <report.json> --id <id> --kind human|automation ...");
@@ -162,7 +166,8 @@ function main(argv) {
     os: values.os,
     osVersion: values["os-version"],
     privacy: values.privacy || [],
-    captured: values.captured || new Date().toISOString().slice(0, 10)
+    captured: values.captured || new Date().toISOString().slice(0, 10),
+    expected: values.expected
   }, redaction);
 
   const manifestFile = join(root, MANIFEST_PATH);

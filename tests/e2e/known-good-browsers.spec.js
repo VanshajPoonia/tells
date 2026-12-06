@@ -85,11 +85,13 @@ test.describe("captured known-good corpus", () => {
     });
   }
 
+  // A tool Tells does not catch yet pins its current verdict, so the test fails once a check starts catching it.
   for (const capture of capturedAutomationReports) {
-    test(`${capture.name} is caught`, async ({ request }) => {
+    const expected = capture.expectedClassification ?? "likely_bot";
+    test(`${capture.name} ${expected === "likely_bot" ? "is caught" : `is not caught yet (${expected})`}`, async ({ request }) => {
       const body = await postReport(request, capture.headers, capture.client);
 
-      expect(body.verdict.classification).toBe("likely_bot");
+      expect(body.verdict.classification).toBe(expected);
     });
   }
 });
