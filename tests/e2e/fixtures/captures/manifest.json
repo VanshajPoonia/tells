@@ -1155,6 +1155,168 @@
           "client.page.referrer"
         ]
       }
+    },
+    {
+      "id": "steel-chrome-158-macos-run-1",
+      "file": "steel-chrome-158-macos-run-1.json",
+      "kind": "automation",
+      "browser": {
+        "name": "Google Chrome",
+        "version": "158.0.8127.108"
+      },
+      "os": {
+        "name": "macOS",
+        "version": "26.4.1"
+      },
+      "privacySettings": [],
+      "capturedOn": "2026-12-06",
+      "redaction": {
+        "droppedHeaders": [
+          "cf-connecting-ip",
+          "cf-ipcountry",
+          "cf-ray",
+          "cf-visitor",
+          "connection",
+          "content-length",
+          "content-type",
+          "cookie",
+          "host",
+          "origin",
+          "referer",
+          "x-forwarded-proto",
+          "x-real-ip",
+          "x-tells-collect",
+          "x-tells-run"
+        ],
+        "removedFields": [
+          "client.browser.historyLength",
+          "client.surfaces.extensions",
+          "client.network.webrtc.candidates",
+          "client.network.webrtc.mdnsHosts",
+          "client.network.webrtc.privateIps",
+          "client.network.webrtc.publicIps",
+          "client.fingerprints.audio.hash",
+          "client.fingerprints.audio.sum",
+          "client.fingerprints.canvas.dataUrlLength",
+          "client.fingerprints.canvas.hash",
+          "client.fingerprints.cssMedia.hash",
+          "client.fingerprints.cssMedia.values",
+          "client.fingerprints.fonts.count",
+          "client.fingerprints.fonts.detected",
+          "client.fingerprints.fonts.hash",
+          "client.fingerprints.webgpu.adapter",
+          "client.page.referrer",
+          "client.page.url query and fragment"
+        ]
+      }
+    },
+    {
+      "id": "steel-chrome-158-macos-run-2",
+      "file": "steel-chrome-158-macos-run-2.json",
+      "kind": "automation",
+      "browser": {
+        "name": "Google Chrome",
+        "version": "158.0.8127.108"
+      },
+      "os": {
+        "name": "macOS",
+        "version": "26.4.1"
+      },
+      "privacySettings": [],
+      "capturedOn": "2026-12-06",
+      "redaction": {
+        "droppedHeaders": [
+          "cf-connecting-ip",
+          "cf-ipcountry",
+          "cf-ray",
+          "cf-visitor",
+          "connection",
+          "content-length",
+          "content-type",
+          "cookie",
+          "host",
+          "origin",
+          "referer",
+          "x-forwarded-proto",
+          "x-real-ip",
+          "x-tells-collect",
+          "x-tells-run"
+        ],
+        "removedFields": [
+          "client.browser.historyLength",
+          "client.surfaces.extensions",
+          "client.network.webrtc.candidates",
+          "client.network.webrtc.mdnsHosts",
+          "client.network.webrtc.privateIps",
+          "client.network.webrtc.publicIps",
+          "client.fingerprints.audio.hash",
+          "client.fingerprints.audio.sum",
+          "client.fingerprints.canvas.dataUrlLength",
+          "client.fingerprints.canvas.hash",
+          "client.fingerprints.cssMedia.hash",
+          "client.fingerprints.cssMedia.values",
+          "client.fingerprints.fonts.count",
+          "client.fingerprints.fonts.detected",
+          "client.fingerprints.fonts.hash",
+          "client.fingerprints.webgpu.adapter",
+          "client.page.referrer",
+          "client.page.url query and fragment"
+        ]
+      }
+    },
+    {
+      "id": "steel-chrome-158-macos-run-3",
+      "file": "steel-chrome-158-macos-run-3.json",
+      "kind": "automation",
+      "browser": {
+        "name": "Google Chrome",
+        "version": "158.0.8127.108"
+      },
+      "os": {
+        "name": "macOS",
+        "version": "26.4.1"
+      },
+      "privacySettings": [],
+      "capturedOn": "2026-12-06",
+      "redaction": {
+        "droppedHeaders": [
+          "cf-connecting-ip",
+          "cf-ipcountry",
+          "cf-ray",
+          "cf-visitor",
+          "connection",
+          "content-length",
+          "content-type",
+          "cookie",
+          "host",
+          "origin",
+          "referer",
+          "x-forwarded-proto",
+          "x-real-ip",
+          "x-tells-collect",
+          "x-tells-run"
+        ],
+        "removedFields": [
+          "client.browser.historyLength",
+          "client.surfaces.extensions",
+          "client.network.webrtc.candidates",
+          "client.network.webrtc.mdnsHosts",
+          "client.network.webrtc.privateIps",
+          "client.network.webrtc.publicIps",
+          "client.fingerprints.audio.hash",
+          "client.fingerprints.audio.sum",
+          "client.fingerprints.canvas.dataUrlLength",
+          "client.fingerprints.canvas.hash",
+          "client.fingerprints.cssMedia.hash",
+          "client.fingerprints.cssMedia.values",
+          "client.fingerprints.fonts.count",
+          "client.fingerprints.fonts.detected",
+          "client.fingerprints.fonts.hash",
+          "client.fingerprints.webgpu.adapter",
+          "client.page.referrer",
+          "client.page.url query and fragment"
+        ]
+      }
     }
   ]
 }
