@@ -1,0 +1,2032 @@
+{
+  "headers": {
+    "accept": "*/*",
+    "accept-encoding": "gzip, br",
+    "accept-language": "en-GB,en-US;q=0.9,en;q=0.8",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"macOS\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "same-origin",
+    "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+  },
+  "client": {
+    "page": {
+      "url": "https://tells.blowhorn.ai/",
+      "origin": "https://tells.blowhorn.ai",
+      "title": "Am I a Bot? Bot detection test: what websites can see about your browser | Blowhorn Tells",
+      "visibilityState": "visible",
+      "isSecureContext": true,
+      "crossOriginIsolated": false,
+      "elapsedMs": 2835,
+      "navigation": {
+        "type": "navigate",
+        "redirectCount": 0,
+        "domContentLoadedEventEnd": 1119.1,
+        "loadEventEnd": 1273.5,
+        "duration": 1273.5,
+        "transferSize": 6298,
+        "encodedBodySize": 5998,
+        "decodedBodySize": 21188
+      }
+    },
+    "browser": {
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "appVersion": "5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "platform": "MacIntel",
+      "vendor": "Google Inc.",
+      "productSub": "20030107",
+      "language": "en-GB",
+      "languages": [
+        "en-GB",
+        "en-US",
+        "en"
+      ],
+      "webdriver": true,
+      "hardwareConcurrency": 10,
+      "deviceMemory": 16,
+      "maxTouchPoints": 0,
+      "cookieEnabled": true,
+      "doNotTrack": null,
+      "pdfViewerEnabled": true,
+      "globalPrivacyControl": null,
+      "timezone": "Asia/Calcutta",
+      "timezoneOffsetMinutes": -330,
+      "locale": {
+        "numberSample": "1,234,567.89",
+        "dateSample": "Tuesday, 12 May 2026 at 18:04:56 GMT+5:30",
+        "calendar": "gregory",
+        "numberingSystem": "latn"
+      },
+      "screen": {
+        "width": 800,
+        "height": 600,
+        "availWidth": 800,
+        "availHeight": 600,
+        "colorDepth": 24,
+        "pixelDepth": 24,
+        "innerWidth": 756,
+        "innerHeight": 413,
+        "outerWidth": 756,
+        "outerHeight": 556,
+        "visualViewport": {
+          "width": 756,
+          "height": 413,
+          "scale": 1,
+          "offsetLeft": 0,
+          "offsetTop": 0
+        }
+      },
+      "devicePixelRatio": 1,
+      "userAgentData": {
+        "brands": [
+          {
+            "brand": "Chromium",
+            "version": "158"
+          },
+          {
+            "brand": "Not.A/Brand",
+            "version": "24"
+          },
+          {
+            "brand": "Google Chrome",
+            "version": "158"
+          }
+        ],
+        "mobile": false,
+        "platform": "macOS",
+        "highEntropy": {
+          "architecture": "arm",
+          "bitness": "64",
+          "brands": [
+            {
+              "brand": "Chromium",
+              "version": "158"
+            },
+            {
+              "brand": "Not.A/Brand",
+              "version": "24"
+            },
+            {
+              "brand": "Google Chrome",
+              "version": "158"
+            }
+          ],
+          "fullVersionList": [
+            {
+              "brand": "Chromium",
+              "version": "158.0.8127.108"
+            },
+            {
+              "brand": "Not.A/Brand",
+              "version": "24.0.0.0"
+            },
+            {
+              "brand": "Google Chrome",
+              "version": "158.0.8127.108"
+            }
+          ],
+          "mobile": false,
+          "model": "",
+          "platform": "macOS",
+          "platformVersion": "26.4.1",
+          "uaFullVersion": "158.0.8127.108",
+          "wow64": false
+        }
+      },
+      "plugins": [
+        {
+          "name": "PDF Viewer",
+          "filename": "internal-pdf-viewer",
+          "description": "Portable Document Format",
+          "mimeTypes": [
+            {
+              "type": "application/pdf",
+              "suffixes": "pdf",
+              "description": "Portable Document Format"
+            },
+            {
+              "type": "text/pdf",
+              "suffixes": "pdf",
+              "description": "Portable Document Format"
+            }
+          ]
+        },
+        {
+          "name": "Chrome PDF Viewer",
+          "filename": "internal-pdf-viewer",
+          "description": "Portable Document Format",
+          "mimeTypes": [
+            {
+              "type": "application/pdf",
+              "suffixes": "pdf",
+              "description": "Portable Document Format"
+            },
+            {
+              "type": "text/pdf",
+              "suffixes": "pdf",
+              "description": "Portable Document Format"
+            }
+          ]
+        },
+        {
+          "name": "Chromium PDF Viewer",
+          "filename": "internal-pdf-viewer",
+          "description": "Portable Document Format",
+          "mimeTypes": [
+            {
+              "type": "application/pdf",
+              "suffixes": "pdf",
+              "description": "Portable Document Format"
+            },
+            {
+              "type": "text/pdf",
+              "suffixes": "pdf",
+              "description": "Portable Document Format"
+            }
+          ]
+        },
+        {
+          "name": "Microsoft Edge PDF Viewer",
+          "filename": "internal-pdf-viewer",
+          "description": "Portable Document Format",
+          "mimeTypes": [
+            {
+              "type": "application/pdf",
+              "suffixes": "pdf",
+              "description": "Portable Document Format"
+            },
+            {
+              "type": "text/pdf",
+              "suffixes": "pdf",
+              "description": "Portable Document Format"
+            }
+          ]
+        },
+        {
+          "name": "WebKit built-in PDF",
+          "filename": "internal-pdf-viewer",
+          "description": "Portable Document Format",
+          "mimeTypes": [
+            {
+              "type": "application/pdf",
+              "suffixes": "pdf",
+              "description": "Portable Document Format"
+            },
+            {
+              "type": "text/pdf",
+              "suffixes": "pdf",
+              "description": "Portable Document Format"
+            }
+          ]
+        }
+      ],
+      "mimeTypes": [
+        {
+          "type": "application/pdf",
+          "suffixes": "pdf",
+          "description": "Portable Document Format",
+          "enabledPlugin": "PDF Viewer"
+        },
+        {
+          "type": "text/pdf",
+          "suffixes": "pdf",
+          "description": "Portable Document Format",
+          "enabledPlugin": "PDF Viewer"
+        }
+      ],
+      "permissions": {
+        "notifications": {
+          "state": "prompt",
+          "permission": "default"
+        },
+        "geolocation": {
+          "state": "granted"
+        },
+        "camera": {
+          "state": "prompt"
+        },
+        "microphone": {
+          "state": "prompt"
+        },
+        "clipboard-read": {
+          "state": "prompt"
+        },
+        "clipboard-write": {
+          "state": "granted"
+        }
+      },
+      "storage": {
+        "localStorage": {
+          "supported": true,
+          "writable": true,
+          "length": 0
+        },
+        "sessionStorage": {
+          "supported": true,
+          "writable": true,
+          "length": 0
+        },
+        "indexedDB": true,
+        "caches": true,
+        "estimate": {
+          "quota": 10737418240,
+          "usage": 0,
+          "usageDetails": {}
+        },
+        "persisted": false
+      },
+      "mediaDevices": {
+        "supported": true,
+        "counts": {
+          "audioinput": 1,
+          "videoinput": 1,
+          "audiooutput": 1
+        },
+        "labelsVisible": 0,
+        "total": 3,
+        "supportedConstraints": [
+          "aspectRatio",
+          "autoGainControl",
+          "brightness",
+          "channelCount",
+          "colorTemperature",
+          "contrast",
+          "deviceId",
+          "displaySurface",
+          "echoCancellation",
+          "exposureCompensation",
+          "exposureMode",
+          "exposureTime",
+          "facingMode",
+          "focusDistance",
+          "focusMode",
+          "frameRate",
+          "groupId",
+          "height",
+          "iso",
+          "latency",
+          "noiseSuppression",
+          "pan",
+          "pointsOfInterest",
+          "resizeMode",
+          "restrictOwnAudio",
+          "sampleRate",
+          "sampleSize",
+          "saturation",
+          "sharpness",
+          "suppressLocalAudioPlayback",
+          "tilt",
+          "torch",
+          "voiceIsolation",
+          "whiteBalanceMode",
+          "width",
+          "zoom"
+        ]
+      },
+      "features": {
+        "chromeObject": true,
+        "permissions": true,
+        "serviceWorker": true,
+        "webWorker": true,
+        "sharedWorker": true,
+        "webAssembly": true,
+        "webGL": true,
+        "webGL2": true,
+        "webGPU": true,
+        "webRTC": true,
+        "bluetooth": true,
+        "hid": true,
+        "usb": true,
+        "serial": true,
+        "battery": true,
+        "notification": true,
+        "credentialManagement": true,
+        "clipboard": true,
+        "offscreenCanvas": true,
+        "touchEvent": true
+      },
+      "prototypeChecks": {
+        "descriptors": {
+          "userAgent": {
+            "configurable": true,
+            "enumerable": true,
+            "hasGetter": true,
+            "hasSetter": false,
+            "hasValue": false,
+            "sourceSnippet": "function get userAgent() { [native code] }"
+          },
+          "platform": {
+            "configurable": true,
+            "enumerable": true,
+            "hasGetter": true,
+            "hasSetter": false,
+            "hasValue": false,
+            "sourceSnippet": "function get platform() { [native code] }"
+          },
+          "languages": {
+            "configurable": true,
+            "enumerable": true,
+            "hasGetter": true,
+            "hasSetter": false,
+            "hasValue": false,
+            "sourceSnippet": "function get languages() { [native code] }"
+          },
+          "hardwareConcurrency": {
+            "configurable": true,
+            "enumerable": true,
+            "hasGetter": true,
+            "hasSetter": false,
+            "hasValue": false,
+            "sourceSnippet": "function get hardwareConcurrency() { [native code] }"
+          },
+          "plugins": {
+            "configurable": true,
+            "enumerable": true,
+            "hasGetter": true,
+            "hasSetter": false,
+            "hasValue": false,
+            "sourceSnippet": "function get plugins() { [native code] }"
+          },
+          "webdriver": {
+            "configurable": true,
+            "enumerable": true,
+            "hasGetter": true,
+            "hasSetter": false,
+            "hasValue": false,
+            "sourceSnippet": "function get webdriver() { [native code] }"
+          },
+          "deviceMemory": {
+            "configurable": true,
+            "enumerable": true,
+            "hasGetter": true,
+            "hasSetter": false,
+            "hasValue": false,
+            "sourceSnippet": "function get deviceMemory() { [native code] }"
+          },
+          "maxTouchPoints": {
+            "configurable": true,
+            "enumerable": true,
+            "hasGetter": true,
+            "hasSetter": false,
+            "hasValue": false,
+            "sourceSnippet": "function get maxTouchPoints() { [native code] }"
+          }
+        },
+        "nativeGetterFailures": []
+      },
+      "pluginsConsistency": {
+        "supported": true,
+        "length": 5,
+        "nameMatch": true,
+        "referenceMismatch": false,
+        "itemOverflowMatchesFirst": true,
+        "refreshWritable": true
+      },
+      "stackProbe": {
+        "depth": 11,
+        "name": "RangeError",
+        "message": "Maximum call stack size exceeded",
+        "stackLength": 725
+      }
+    },
+    "automation": {
+      "present": [
+        "cdc_adoQpoasnfa76pfcZLmcfl_Array",
+        "cdc_adoQpoasnfa76pfcZLmcfl_Promise",
+        "cdc_adoQpoasnfa76pfcZLmcfl_Symbol",
+        "cdc_adoQpoasnfa76pfcZLmcfl_JSON",
+        "cdc_adoQpoasnfa76pfcZLmcfl_Object",
+        "cdc_adoQpoasnfa76pfcZLmcfl_Proxy",
+        "cdc_adoQpoasnfa76pfcZLmcfl_ShadowRoot",
+        "cdc_adoQpoasnfa76pfcZLmcfl_Window"
+      ],
+      "cdpSerializationSignal": false,
+      "webdriver": true,
+      "headlessUserAgent": true
+    },
+    "tells": {
+      "webdriver": {
+        "definedOn": "Navigator.prototype",
+        "getterNative": true
+      },
+      "nativeFunctions": {
+        "functionToString": true,
+        "permissionsQuery": true
+      },
+      "prototypeLies": {
+        "page": {
+          "functionToString": true,
+          "getters": {
+            "webdriver": true,
+            "languages": true,
+            "plugins": true
+          }
+        },
+        "iframe": {
+          "functionToString": true,
+          "getters": {
+            "webdriver": true,
+            "languages": true,
+            "plugins": true
+          }
+        },
+        "worker": {
+          "functionToString": true,
+          "getters": {
+            "webdriver": null,
+            "languages": true,
+            "plugins": null
+          }
+        },
+        "serviceWorker": {
+          "functionToString": true,
+          "getters": {
+            "webdriver": null,
+            "languages": true,
+            "plugins": null
+          }
+        }
+      },
+      "documentAutomationKeys": [],
+      "chromeMajor": 158,
+      "input": {
+        "count": 0,
+        "untrusted": 0,
+        "trustedWhileHidden": 0,
+        "trustedWithoutFocus": 0
+      }
+    },
+    "workers": {
+      "webWorker": {
+        "supported": true,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "platform": "MacIntel",
+        "language": "en-GB",
+        "languages": [
+          "en-GB",
+          "en-US",
+          "en"
+        ],
+        "hardwareConcurrency": 10,
+        "deviceMemory": 16,
+        "appVersion": "5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "prototypeLies": {
+          "functionToString": true,
+          "getters": {
+            "webdriver": null,
+            "languages": true,
+            "plugins": null
+          }
+        },
+        "userAgentData": {
+          "brands": [
+            {
+              "brand": "Chromium",
+              "version": "158"
+            },
+            {
+              "brand": "Not.A/Brand",
+              "version": "24"
+            },
+            {
+              "brand": "Google Chrome",
+              "version": "158"
+            }
+          ],
+          "mobile": false,
+          "platform": "macOS",
+          "highEntropy": {
+            "architecture": "arm",
+            "bitness": "64",
+            "brands": [
+              {
+                "brand": "Chromium",
+                "version": "158"
+              },
+              {
+                "brand": "Not.A/Brand",
+                "version": "24"
+              },
+              {
+                "brand": "Google Chrome",
+                "version": "158"
+              }
+            ],
+            "fullVersionList": [
+              {
+                "brand": "Chromium",
+                "version": "158.0.8127.108"
+              },
+              {
+                "brand": "Not.A/Brand",
+                "version": "24.0.0.0"
+              },
+              {
+                "brand": "Google Chrome",
+                "version": "158.0.8127.108"
+              }
+            ],
+            "mobile": false,
+            "model": "",
+            "platform": "macOS",
+            "platformVersion": "26.4.1",
+            "uaFullVersion": "158.0.8127.108",
+            "wow64": false
+          }
+        }
+      },
+      "iframe": {
+        "supported": true,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "platform": "MacIntel",
+        "language": "en-GB",
+        "languages": [
+          "en-GB",
+          "en-US",
+          "en"
+        ],
+        "hardwareConcurrency": 10,
+        "deviceMemory": 16,
+        "webdriver": true,
+        "vendor": "Google Inc.",
+        "appVersion": "5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "pluginsLength": 5,
+        "prototypeLies": {
+          "functionToString": true,
+          "getters": {
+            "webdriver": true,
+            "languages": true,
+            "plugins": true
+          }
+        }
+      },
+      "serviceWorker": {
+        "supported": true,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "platform": "MacIntel",
+        "language": "en-GB",
+        "languages": [
+          "en-GB",
+          "en-US",
+          "en"
+        ],
+        "hardwareConcurrency": 10,
+        "deviceMemory": 16,
+        "webdriver": null,
+        "vendor": null,
+        "appVersion": "5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "userAgentData": {
+          "mobile": false,
+          "platform": "macOS",
+          "brands": [
+            {
+              "brand": "Chromium",
+              "version": "158"
+            },
+            {
+              "brand": "Not.A/Brand",
+              "version": "24"
+            },
+            {
+              "brand": "Google Chrome",
+              "version": "158"
+            }
+          ],
+          "highEntropy": {
+            "architecture": "arm",
+            "bitness": "64",
+            "brands": [
+              {
+                "brand": "Chromium",
+                "version": "158"
+              },
+              {
+                "brand": "Not.A/Brand",
+                "version": "24"
+              },
+              {
+                "brand": "Google Chrome",
+                "version": "158"
+              }
+            ],
+            "fullVersionList": [
+              {
+                "brand": "Chromium",
+                "version": "158.0.8127.108"
+              },
+              {
+                "brand": "Not.A/Brand",
+                "version": "24.0.0.0"
+              },
+              {
+                "brand": "Google Chrome",
+                "version": "158.0.8127.108"
+              }
+            ],
+            "mobile": false,
+            "model": "",
+            "platform": "macOS",
+            "platformVersion": "26.4.1",
+            "uaFullVersion": "158.0.8127.108",
+            "wow64": false
+          }
+        },
+        "prototypeLies": {
+          "functionToString": true,
+          "getters": {
+            "webdriver": null,
+            "languages": true,
+            "plugins": null
+          }
+        }
+      }
+    },
+    "fingerprints": {
+      "canvas": {
+        "supported": true
+      },
+      "webgl": {
+        "supported": true
+      },
+      "audio": {
+        "supported": true
+      },
+      "fonts": {
+        "supported": true
+      },
+      "cssMedia": {
+        "supported": true
+      },
+      "webgpu": {
+        "supported": true
+      },
+      "stability": {
+        "canvas": {
+          "reads": 3,
+          "distinct": 1,
+          "workerMatch": true,
+          "iframeMatch": true,
+          "controlAltered": false,
+          "classification": "stable"
+        },
+        "webgl": {
+          "reads": 3,
+          "distinct": 1,
+          "workerMatch": true,
+          "iframeMatch": true,
+          "controlAltered": null,
+          "classification": "stable"
+        },
+        "audio": {
+          "reads": 3,
+          "distinct": 1,
+          "workerMatch": null,
+          "iframeMatch": true,
+          "controlAltered": false,
+          "classification": "stable"
+        },
+        "fonts": {
+          "reads": 3,
+          "distinct": 1,
+          "workerMatch": null,
+          "iframeMatch": true,
+          "controlAltered": null,
+          "classification": "stable"
+        },
+        "voices": {
+          "reads": 3,
+          "distinct": 1,
+          "workerMatch": null,
+          "iframeMatch": true,
+          "controlAltered": null,
+          "classification": "stable"
+        }
+      }
+    },
+    "surfaces": {
+      "document": {
+        "hasFocus": true,
+        "hidden": false,
+        "visibilityState": "visible",
+        "compatMode": "CSS1Compat",
+        "designMode": "off",
+        "referrerPresent": false
+      },
+      "devtools": {
+        "isOpen": false,
+        "orientation": null,
+        "widthGap": 0,
+        "heightGap": 143,
+        "threshold": 160
+      },
+      "performance": {
+        "memory": {
+          "supported": true,
+          "usedJSHeapSize": 6366961,
+          "totalJSHeapSize": 11332897,
+          "jsHeapSizeLimit": 4395630592,
+          "usedRatio": 0.562
+        },
+        "samples": [
+          {
+            "supported": true,
+            "t": 0,
+            "usedJSHeapSize": 4605482,
+            "totalJSHeapSize": 8778370,
+            "jsHeapSizeLimit": 4395630592,
+            "usedRatio": 0.525
+          },
+          {
+            "supported": true,
+            "t": 503,
+            "usedJSHeapSize": 6366961,
+            "totalJSHeapSize": 11332897,
+            "jsHeapSizeLimit": 4395630592,
+            "usedRatio": 0.562
+          }
+        ],
+        "fps": {
+          "supported": true,
+          "avgFrameMs": 18,
+          "approximateFps": 56,
+          "samples": 44
+        }
+      },
+      "resourceTiming": {
+        "supported": true,
+        "entriesCount": 63,
+        "navigation": {
+          "type": "navigate",
+          "encodedBodySize": 5998,
+          "decodedBodySize": 21188,
+          "transferSize": 6298,
+          "domainLookupTime": 4.8,
+          "connectTime": 135.3,
+          "requestTime": 156.9,
+          "responseTime": 0.8
+        },
+        "timeline": [
+          {
+            "name": "document",
+            "entryType": "navigation",
+            "startTime": 0,
+            "duration": 1273.5
+          },
+          {
+            "name": "/assets/fonts/BricolageGrotesque-Variable.woff2",
+            "entryType": "resource",
+            "startTime": 303.3,
+            "duration": 181.6
+          },
+          {
+            "name": "/assets/fonts/InstrumentSans-Regular.woff2",
+            "entryType": "resource",
+            "startTime": 303.5,
+            "duration": 191.2
+          },
+          {
+            "name": "blowhorn.ai",
+            "entryType": "resource",
+            "startTime": 303.6,
+            "duration": 49.6
+          },
+          {
+            "name": "/styles.css",
+            "entryType": "resource",
+            "startTime": 303.6,
+            "duration": 153.9
+          },
+          {
+            "name": "/assets/brand/blowhorn-lockup-horizontal-on-dark.svg",
+            "entryType": "resource",
+            "startTime": 303.7,
+            "duration": 301.7
+          },
+          {
+            "name": "www.googletagmanager.com",
+            "entryType": "resource",
+            "startTime": 303.7,
+            "duration": 429.9
+          },
+          {
+            "name": "/assets/brand/sleeper-cell-bot-radar-640.webp",
+            "entryType": "resource",
+            "startTime": 303.8,
+            "duration": 243.8
+          },
+          {
+            "name": "/assets/brand/blowhorn-lockup-horizontal.svg",
+            "entryType": "resource",
+            "startTime": 303.8,
+            "duration": 308.2
+          },
+          {
+            "name": "blowhorn.ai",
+            "entryType": "resource",
+            "startTime": 303.9,
+            "duration": 167.2
+          },
+          {
+            "name": "static.cloudflareinsights.com",
+            "entryType": "resource",
+            "startTime": 304,
+            "duration": 52
+          },
+          {
+            "name": "/app.js",
+            "entryType": "resource",
+            "startTime": 304,
+            "duration": 237.9
+          },
+          {
+            "name": "/assets/fonts/InstrumentSans-SemiBold.woff2",
+            "entryType": "resource",
+            "startTime": 499,
+            "duration": 171.7
+          },
+          {
+            "name": "/assets/fonts/InstrumentSans-Medium.woff2",
+            "entryType": "resource",
+            "startTime": 499.1,
+            "duration": 156.9
+          },
+          {
+            "name": "/assets/fonts/JetBrainsMono-Medium.woff2",
+            "entryType": "resource",
+            "startTime": 499.1,
+            "duration": 184.2
+          },
+          {
+            "name": "/challenge.js",
+            "entryType": "resource",
+            "startTime": 542.3,
+            "duration": 141.9
+          },
+          {
+            "name": "/controls.js",
+            "entryType": "resource",
+            "startTime": 542.3,
+            "duration": 142.3
+          },
+          {
+            "name": "/collection-ui.js",
+            "entryType": "resource",
+            "startTime": 542.3,
+            "duration": 143.2
+          },
+          {
+            "name": "/report.js",
+            "entryType": "resource",
+            "startTime": 542.3,
+            "duration": 143.6
+          },
+          {
+            "name": "/runtime.js",
+            "entryType": "resource",
+            "startTime": 542.3,
+            "duration": 146.1
+          },
+          {
+            "name": "/state.js",
+            "entryType": "resource",
+            "startTime": 542.3,
+            "duration": 160
+          },
+          {
+            "name": "/ui.js",
+            "entryType": "resource",
+            "startTime": 542.3,
+            "duration": 160.2
+          },
+          {
+            "name": "/surface-ui.js",
+            "entryType": "resource",
+            "startTime": 542.3,
+            "duration": 160.1
+          },
+          {
+            "name": "first-paint",
+            "entryType": "paint",
+            "startTime": 552,
+            "duration": 0
+          },
+          {
+            "name": "first-contentful-paint",
+            "entryType": "paint",
+            "startTime": 552,
+            "duration": 0
+          },
+          {
+            "name": "/generated/validate-interaction-report.js",
+            "entryType": "resource",
+            "startTime": 684.5,
+            "duration": 136.3
+          },
+          {
+            "name": "/collect-interaction.js",
+            "entryType": "resource",
+            "startTime": 684.5,
+            "duration": 137.2
+          },
+          {
+            "name": "/dom.js",
+            "entryType": "resource",
+            "startTime": 684.5,
+            "duration": 154.3
+          },
+          {
+            "name": "/collection.js",
+            "entryType": "resource",
+            "startTime": 686.2,
+            "duration": 158.4
+          },
+          {
+            "name": "/collect-fingerprints.js",
+            "entryType": "resource",
+            "startTime": 686.3,
+            "duration": 148.4
+          },
+          {
+            "name": "/collect-browser.js",
+            "entryType": "resource",
+            "startTime": 686.3,
+            "duration": 151.6
+          },
+          {
+            "name": "/collect-network.js",
+            "entryType": "resource",
+            "startTime": 686.3,
+            "duration": 152.4
+          },
+          {
+            "name": "/collect-stability.js",
+            "entryType": "resource",
+            "startTime": 686.3,
+            "duration": 172.5
+          },
+          {
+            "name": "/collect-tracker-blocking.js",
+            "entryType": "resource",
+            "startTime": 686.4,
+            "duration": 152.3
+          },
+          {
+            "name": "/collect-tells.js",
+            "entryType": "resource",
+            "startTime": 686.4,
+            "duration": 152.5
+          },
+          {
+            "name": "/crowd.js",
+            "entryType": "resource",
+            "startTime": 686.4,
+            "duration": 156.2
+          },
+          {
+            "name": "/collect-workers.js",
+            "entryType": "resource",
+            "startTime": 686.4,
+            "duration": 158.4
+          },
+          {
+            "name": "/collect-surfaces.js",
+            "entryType": "resource",
+            "startTime": 686.4,
+            "duration": 163.3
+          },
+          {
+            "name": "/voice.js",
+            "entryType": "resource",
+            "startTime": 686.5,
+            "duration": 152.9
+          },
+          {
+            "name": "/utils.js",
+            "entryType": "resource",
+            "startTime": 686.5,
+            "duration": 164.7
+          },
+          {
+            "name": "/performance-memory.js",
+            "entryType": "resource",
+            "startTime": 688.6,
+            "duration": 150.1
+          },
+          {
+            "name": "/behavior-score.js",
+            "entryType": "resource",
+            "startTime": 688.6,
+            "duration": 151.6
+          },
+          {
+            "name": "/extension-insights.js",
+            "entryType": "resource",
+            "startTime": 702.7,
+            "duration": 138.3
+          },
+          {
+            "name": "/surface-view-model.js",
+            "entryType": "resource",
+            "startTime": 702.7,
+            "duration": 140
+          },
+          {
+            "name": "/report-view-model.js",
+            "entryType": "resource",
+            "startTime": 702.7,
+            "duration": 140.5
+          },
+          {
+            "name": "/checks-view-model.js",
+            "entryType": "resource",
+            "startTime": 702.7,
+            "duration": 145.9
+          },
+          {
+            "name": "analytics.google.com",
+            "entryType": "resource",
+            "startTime": 774.4,
+            "duration": 111.1
+          },
+          {
+            "name": "stats.g.doubleclick.net",
+            "entryType": "resource",
+            "startTime": 776.3,
+            "duration": 107.8
+          },
+          {
+            "name": "www.google.co.in",
+            "entryType": "resource",
+            "startTime": 776.6,
+            "duration": 103.8
+          },
+          {
+            "name": "/interaction-checks.js",
+            "entryType": "resource",
+            "startTime": 822.1,
+            "duration": 138.2
+          },
+          {
+            "name": "/tracker-blocking.js",
+            "entryType": "resource",
+            "startTime": 838.8,
+            "duration": 138.3
+          },
+          {
+            "name": "/collect-extensions.js",
+            "entryType": "resource",
+            "startTime": 842.8,
+            "duration": 137.3
+          },
+          {
+            "name": "/fingerprint-stability.js",
+            "entryType": "resource",
+            "startTime": 848.9,
+            "duration": 138.2
+          },
+          {
+            "name": "/generated/extension-probes.js",
+            "entryType": "resource",
+            "startTime": 980.5,
+            "duration": 133.9
+          },
+          {
+            "name": "/api/stats",
+            "entryType": "resource",
+            "startTime": 1116.4,
+            "duration": 151.7
+          },
+          {
+            "name": "/assets/fonts/JetBrainsMono-Regular.woff2",
+            "entryType": "resource",
+            "startTime": 1119.5,
+            "duration": 148.4
+          },
+          {
+            "name": "/cdn-cgi/rum",
+            "entryType": "resource",
+            "startTime": 1275.5,
+            "duration": 132.4
+          },
+          {
+            "name": "/favicon.svg",
+            "entryType": "resource",
+            "startTime": 1275.7,
+            "duration": 138
+          },
+          {
+            "name": "/api/ping",
+            "entryType": "resource",
+            "startTime": 1364,
+            "duration": 139.6
+          },
+          {
+            "name": "/api/ping",
+            "entryType": "resource",
+            "startTime": 1586,
+            "duration": 134.8
+          }
+        ]
+      },
+      "encryptedMedia": {
+        "supported": true,
+        "systems": [
+          {
+            "name": "Widevine",
+            "keySystem": "com.widevine.alpha",
+            "supported": true,
+            "error": null
+          },
+          {
+            "name": "PlayReady",
+            "keySystem": "com.microsoft.playready",
+            "supported": false,
+            "error": "Unsupported keySystem or supportedConfigurations."
+          },
+          {
+            "name": "YouTube PlayReady",
+            "keySystem": "com.youtube.playready",
+            "supported": false,
+            "error": "Unsupported keySystem or supportedConfigurations."
+          },
+          {
+            "name": "ClearKey WebKit",
+            "keySystem": "webkit-org.w3.clearkey",
+            "supported": false,
+            "error": "Unsupported keySystem or supportedConfigurations."
+          },
+          {
+            "name": "ClearKey",
+            "keySystem": "org.w3.clearkey",
+            "supported": true,
+            "error": null
+          },
+          {
+            "name": "Primetime",
+            "keySystem": "com.adobe.primetime",
+            "supported": false,
+            "error": "Unsupported keySystem or supportedConfigurations."
+          },
+          {
+            "name": "FairPlay",
+            "keySystem": "com.apple.fairplay",
+            "supported": false,
+            "error": "Unsupported keySystem or supportedConfigurations."
+          }
+        ],
+        "supportedCount": 2
+      },
+      "featurePolicy": {
+        "supported": true,
+        "features": [
+          "accelerometer",
+          "aria-notify",
+          "autoplay",
+          "bluetooth",
+          "browsing-topics",
+          "camera",
+          "captured-surface-control",
+          "ch-device-memory",
+          "ch-downlink",
+          "ch-dpr",
+          "ch-ect",
+          "ch-prefers-color-scheme",
+          "ch-prefers-reduced-motion",
+          "ch-prefers-reduced-transparency",
+          "ch-rtt",
+          "ch-save-data",
+          "ch-ua",
+          "ch-ua-arch",
+          "ch-ua-bitness",
+          "ch-ua-form-factors",
+          "ch-ua-full-version",
+          "ch-ua-full-version-list",
+          "ch-ua-high-entropy-values",
+          "ch-ua-mobile",
+          "ch-ua-model",
+          "ch-ua-platform",
+          "ch-ua-platform-version",
+          "ch-ua-wow64",
+          "ch-viewport-height",
+          "ch-viewport-width",
+          "ch-width",
+          "clipboard-read",
+          "clipboard-write",
+          "compute-pressure",
+          "cross-origin-isolated",
+          "deferred-fetch",
+          "deferred-fetch-minimal",
+          "digital-credentials-create",
+          "digital-credentials-get",
+          "display-capture",
+          "encrypted-media",
+          "focus-without-user-activation",
+          "fullscreen",
+          "gamepad",
+          "geolocation",
+          "gyroscope",
+          "hid",
+          "identity-credentials-get",
+          "idle-detection",
+          "interest-cohort",
+          "keyboard-map",
+          "language-detector",
+          "language-model",
+          "local-fonts",
+          "local-network",
+          "local-network-access",
+          "loopback-network",
+          "magnetometer",
+          "media-playback-while-not-visible",
+          "microphone",
+          "midi",
+          "on-device-speech-recognition",
+          "otp-credentials",
+          "payment",
+          "picture-in-picture",
+          "private-state-token-issuance",
+          "private-state-token-redemption",
+          "publickey-credentials-create",
+          "publickey-credentials-get",
+          "screen-wake-lock",
+          "serial",
+          "speaker-selection",
+          "storage-access",
+          "summarizer",
+          "sync-xhr",
+          "translator",
+          "unload",
+          "usb",
+          "web-app-installation",
+          "window-management",
+          "xr-spatial-tracking"
+        ],
+        "count": 81
+      },
+      "speechSynthesis": {
+        "supported": true,
+        "count": 68,
+        "languages": [
+          "ar-001",
+          "bg-BG",
+          "bn-IN",
+          "ca-ES",
+          "cs-CZ",
+          "da-DK",
+          "de-DE",
+          "el-GR",
+          "en-AU",
+          "en-GB",
+          "en-IE",
+          "en-IN",
+          "en-US",
+          "en-ZA",
+          "es-ES",
+          "es-MX",
+          "fi-FI",
+          "fr-CA",
+          "fr-FR",
+          "he-IL",
+          "hi-IN",
+          "hr-HR",
+          "hu-HU",
+          "id-ID",
+          "it-IT",
+          "ja-JP",
+          "kn-IN",
+          "ko-KR",
+          "ms-MY",
+          "nb-NO",
+          "nl-BE",
+          "nl-NL",
+          "pl-PL",
+          "pt-BR",
+          "pt-PT",
+          "ro-RO",
+          "ru-RU",
+          "sk-SK",
+          "sl-SI",
+          "sv-SE",
+          "ta-IN",
+          "te-IN",
+          "th-TH",
+          "tr-TR",
+          "uk-UA",
+          "vi-VN",
+          "yue-HK",
+          "zh-CN",
+          "zh-TW"
+        ],
+        "voices": [
+          {
+            "name": "Rishi",
+            "lang": "en-IN",
+            "localService": true,
+            "default": true
+          },
+          {
+            "name": "Albert",
+            "lang": "en-US",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Alice",
+            "lang": "it-IT",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Alva",
+            "lang": "sv-SE",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Amélie",
+            "lang": "fr-CA",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Amira",
+            "lang": "ms-MY",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Anna",
+            "lang": "de-DE",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Bad News",
+            "lang": "en-US",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Bahh",
+            "lang": "en-US",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Bells",
+            "lang": "en-US",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Boing",
+            "lang": "en-US",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Bubbles",
+            "lang": "en-US",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Carmit",
+            "lang": "he-IL",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Cellos",
+            "lang": "en-US",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Damayanti",
+            "lang": "id-ID",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Daniel",
+            "lang": "en-GB",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Daria",
+            "lang": "bg-BG",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Ellen",
+            "lang": "nl-BE",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Fred",
+            "lang": "en-US",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Geeta",
+            "lang": "te-IN",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Good News",
+            "lang": "en-US",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Ioana",
+            "lang": "ro-RO",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Jester",
+            "lang": "en-US",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Joana",
+            "lang": "pt-PT",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Junior",
+            "lang": "en-US",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Kanya",
+            "lang": "th-TH",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Karen",
+            "lang": "en-AU",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Kathy",
+            "lang": "en-US",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Kyoko",
+            "lang": "ja-JP",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Lana",
+            "lang": "hr-HR",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Laura",
+            "lang": "sk-SK",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Lekha",
+            "lang": "hi-IN",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Lesya",
+            "lang": "uk-UA",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Linh",
+            "lang": "vi-VN",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Luciana",
+            "lang": "pt-BR",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Majed",
+            "lang": "ar-001",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Meijia",
+            "lang": "zh-TW",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Melina",
+            "lang": "el-GR",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Milena",
+            "lang": "ru-RU",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Moira",
+            "lang": "en-IE",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Montse",
+            "lang": "ca-ES",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Mónica",
+            "lang": "es-ES",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Nora",
+            "lang": "nb-NO",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Organ",
+            "lang": "en-US",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Paulina",
+            "lang": "es-MX",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Piya",
+            "lang": "bn-IN",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Ralph",
+            "lang": "en-US",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Samantha",
+            "lang": "en-US",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Sara",
+            "lang": "da-DK",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Satu",
+            "lang": "fi-FI",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Sinji",
+            "lang": "yue-HK",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Soumya",
+            "lang": "kn-IN",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Superstar",
+            "lang": "en-US",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Tessa",
+            "lang": "en-ZA",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Thomas",
+            "lang": "fr-FR",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Tina",
+            "lang": "sl-SI",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Tingting",
+            "lang": "zh-CN",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Trinoids",
+            "lang": "en-US",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Tünde",
+            "lang": "hu-HU",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Vani",
+            "lang": "ta-IN",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Whisper",
+            "lang": "en-US",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Wobble",
+            "lang": "en-US",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Xander",
+            "lang": "nl-NL",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Yelda",
+            "lang": "tr-TR",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Yuna",
+            "lang": "ko-KR",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Zarvox",
+            "lang": "en-US",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Zosia",
+            "lang": "pl-PL",
+            "localService": true,
+            "default": false
+          },
+          {
+            "name": "Zuzana",
+            "lang": "cs-CZ",
+            "localService": true,
+            "default": false
+          }
+        ],
+        "hash": "f89aa112d38978718f65e199584e9dd77e627841084cc1d61b79bf4302b9f67f"
+      },
+      "deviceSensors": {
+        "support": {
+          "accelerometer": true,
+          "linearAccelerationSensor": true,
+          "gyroscope": true,
+          "absoluteOrientationSensor": true,
+          "deviceOrientationEvent": true,
+          "deviceMotionEvent": true,
+          "requestPermission": true
+        },
+        "orientation": {
+          "samples": 1,
+          "latest": {
+            "t": 27,
+            "alpha": null,
+            "beta": null,
+            "gamma": null,
+            "absolute": false
+          }
+        },
+        "motion": {
+          "samples": 1,
+          "latest": {
+            "t": 27,
+            "x": null,
+            "y": null,
+            "z": null,
+            "interval": 16
+          }
+        }
+      }
+    },
+    "network": {
+      "ping": {
+        "timingsMs": [
+          139.9,
+          135,
+          137.4,
+          136.8,
+          137.7
+        ],
+        "minMs": 135,
+        "medianMs": 137.4,
+        "maxMs": 139.9,
+        "memorySamples": [
+          {
+            "supported": true,
+            "t": 249,
+            "usedJSHeapSize": 6400288,
+            "totalJSHeapSize": 9338192,
+            "jsHeapSizeLimit": 4395630592,
+            "usedRatio": 0.685
+          },
+          {
+            "supported": true,
+            "t": 471,
+            "usedJSHeapSize": 6366961,
+            "totalJSHeapSize": 11332897,
+            "jsHeapSizeLimit": 4395630592,
+            "usedRatio": 0.562
+          },
+          {
+            "supported": true,
+            "t": 688,
+            "usedJSHeapSize": 6412146,
+            "totalJSHeapSize": 11333014,
+            "jsHeapSizeLimit": 4395630592,
+            "usedRatio": 0.566
+          },
+          {
+            "supported": true,
+            "t": 907,
+            "usedJSHeapSize": 6996462,
+            "totalJSHeapSize": 11332674,
+            "jsHeapSizeLimit": 4395630592,
+            "usedRatio": 0.617
+          },
+          {
+            "supported": true,
+            "t": 1126,
+            "usedJSHeapSize": 6846461,
+            "totalJSHeapSize": 11332785,
+            "jsHeapSizeLimit": 4395630592,
+            "usedRatio": 0.604
+          }
+        ]
+      },
+      "webrtc": {
+        "supported": true
+      },
+      "connection": {
+        "effectiveType": "4g",
+        "downlink": 8.65,
+        "rtt": 150,
+        "saveData": false,
+        "type": null
+      }
+    },
+    "trackerBlocking": {
+      "thirdPartyCookies": {
+        "status": "not_measured"
+      }
+    },
+    "consistency": {},
+    "behavior": {
+      "checkpointsMs": [
+        1500,
+        4000,
+        7000,
+        10000,
+        15000
+      ],
+      "summary": {
+        "elapsedMs": 2835,
+        "eventCounts": {},
+        "pointerMoveSamples": 0,
+        "pointerDistance": 0,
+        "pointerSpeedStdDev": 0,
+        "rafStdDev": 0.057
+      },
+      "recentEvents": [],
+      "score": 0.2
+    },
+    "interaction": {
+      "schemaVersion": 3,
+      "task": {
+        "phraseLength": 14,
+        "completed": false,
+        "durationMs": null,
+        "fullscreen": false
+      },
+      "click": {
+        "clicks": []
+      },
+      "typing": {
+        "counts": {
+          "keydown": 0,
+          "keypress": 0,
+          "beforeinput": 0,
+          "input": 0,
+          "keyup": 0,
+          "paste": 0
+        },
+        "untrusted": 0,
+        "inputTypes": {},
+        "inputWithoutKeydown": 0,
+        "valueMatches": false,
+        "valueSetterNative": null,
+        "intervalMs": null,
+        "dwellMs": null
+      },
+      "focus": {
+        "phraseFocused": false,
+        "inputWhileUnfocused": 0,
+        "untrustedFocus": 0,
+        "focusWithoutGesture": 0,
+        "blurOutOfOrder": 0
+      },
+      "visibility": {
+        "trustedInput": 0,
+        "trustedWhileHidden": 0,
+        "trustedWithoutFocus": 0
+      },
+      "checks": [
+        {
+          "id": "int_trusted",
+          "status": "na",
+          "observed": "task not completed",
+          "provisional": true
+        },
+        {
+          "id": "int_click_chain",
+          "status": "na",
+          "observed": "task not completed",
+          "provisional": true
+        },
+        {
+          "id": "int_click_detail",
+          "status": "na",
+          "observed": "task not completed",
+          "provisional": true
+        },
+        {
+          "id": "int_screen_coords",
+          "status": "na",
+          "observed": "task not completed",
+          "provisional": true
+        },
+        {
+          "id": "int_coalesced",
+          "status": "na",
+          "observed": "task not completed",
+          "provisional": true
+        },
+        {
+          "id": "int_premove",
+          "status": "na",
+          "observed": "task not completed",
+          "provisional": true
+        },
+        {
+          "id": "int_centre",
+          "status": "na",
+          "observed": "task not completed",
+          "provisional": true
+        },
+        {
+          "id": "int_press",
+          "status": "na",
+          "observed": "task not completed",
+          "provisional": true
+        },
+        {
+          "id": "int_key_chain",
+          "status": "na",
+          "observed": "task not completed",
+          "provisional": true
+        },
+        {
+          "id": "int_value_source",
+          "status": "na",
+          "observed": "task not completed",
+          "provisional": true
+        },
+        {
+          "id": "int_key_rhythm",
+          "status": "na",
+          "observed": "task not completed",
+          "provisional": true
+        },
+        {
+          "id": "int_dwell",
+          "status": "na",
+          "observed": "task not completed",
+          "provisional": true
+        },
+        {
+          "id": "int_task_speed",
+          "status": "na",
+          "observed": "task not completed",
+          "provisional": true
+        },
+        {
+          "id": "int_focus",
+          "status": "na",
+          "observed": "task not completed",
+          "provisional": true
+        },
+        {
+          "id": "int_visibility",
+          "status": "na",
+          "observed": "task not completed",
+          "provisional": true
+        }
+      ]
+    }
+  }
+}
