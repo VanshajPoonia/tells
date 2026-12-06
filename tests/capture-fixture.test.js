@@ -228,6 +228,15 @@ describe("fixture manifest", () => {
     expect(validateManifest(addToManifest({ schemaVersion: 1, fixtures: [] }, manifestEntry(overrides)))).toBe(false);
   });
 
+  it("records the verdict of an automation tool that Tells does not catch yet", () => {
+    const entry = manifestEntry({ id: "stealth-chrome-158-macos", kind: "automation", expected: "likely_human" });
+
+    expect(entry.expectedClassification).toBe("likely_human");
+    expect(manifestEntry().expectedClassification).toBeUndefined();
+    expect(validateManifest(addToManifest({ schemaVersion: 1, fixtures: [] }, entry))).toBe(true);
+    expect(validateManifest(addToManifest({ schemaVersion: 1, fixtures: [] }, manifestEntry({ expected: "likely_bot" })))).toBe(false);
+  });
+
   it("replaces an entry with the same id and keeps entries sorted by id", () => {
     let manifest = { schemaVersion: 1, fixtures: [] };
     manifest = addToManifest(manifest, manifestEntry({ id: "tor-14-macos-15" }));
@@ -251,6 +260,12 @@ describe("known-good corpus", () => {
     expect(new Set(ids).size).toBe(ids.length);
     for (const entry of capturedManifest.fixtures) expect(entry.file).toBe(`${entry.id}.json`);
     expect(files.sort()).toEqual(capturedManifest.fixtures.map((entry) => entry.file).sort());
+  });
+
+  it("sets an expected classification only on automation captures", () => {
+    for (const entry of capturedManifest.fixtures.filter((item) => item.expectedClassification)) {
+      expect(entry.kind, entry.id).toBe("automation");
+    }
   });
 
   it("holds only redacted fixtures", () => {

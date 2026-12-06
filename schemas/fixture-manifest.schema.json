@@ -33,6 +33,10 @@
           "description": "human: a person's browser that must stay likely_human. automation: a stock automation tool that must be caught.",
           "enum": ["human", "automation"]
         },
+        "expectedClassification": {
+          "description": "automation only: the verdict Tells gives this capture today. Absent means likely_bot. Anything else records a tool that Tells does not catch yet.",
+          "enum": ["suspicious", "likely_human"]
+        },
         "browser": { "$ref": "#/$defs/nameAndVersion" },
         "os": { "$ref": "#/$defs/nameAndVersion" },
         "privacySettings": {
