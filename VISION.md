@@ -23,6 +23,7 @@ A false alarm on a real browser is fixed at its root with a regression test, as 
 The verdict words never contradict the evidence, so one high-severity finding caps the verdict at suspicious (#84).
 A bot verdict for an automated browser is the tool working, not a defect (#9, #67).
 Redacted reports from stock Playwright, Puppeteer and Selenium are kept as fixtures, and a test fails if Tells stops catching them (#142).
+A capture of a free automation tool that Tells does not catch yet records the verdict it gets today, so the gap stays visible and a test fails the day a check starts catching it (#152).
 
 ## Only an allow-listed record stays, and the visitor can say no
 
