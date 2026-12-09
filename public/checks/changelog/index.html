@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Catalog version 1.0.7 of the Blowhorn Tells check catalog: the checks and scored reasons already shipping, and the releases they belong to.">
+  <meta name="description" content="Catalog version 1.0.8 of the Blowhorn Tells check catalog: the checks and scored reasons already shipping, and the releases they belong to.">
   <meta name="theme-color" content="#1E2117" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
   <title>Check catalog changelog | Blowhorn Tells</title>
@@ -51,7 +51,7 @@
       version of that file. It records the checks that already ship. It does not add any.</p>
 
     <section class="panel card card-dispatch">
-      <h2>1.0.7</h2>
+      <h2>1.0.8</h2>
       <p>Remote-control tells now reads the window and page sizes when the page loads and on every
         resize. <code>infobar_band</code> notes a page that is one Chrome infobar shorter than the
         window, which the unsupported command-line flag bar and the automation bar cause, and
@@ -61,6 +61,21 @@
         a page can see, directly, through a side effect or not at all, in the catalog's new
         <code>launch_flags</code> field. The reasons' <code>since</code> stays <code>master</code>
         until the next release.</p>
+    </section>
+
+    <section class="panel card card-plain">
+      <h2>1.0.7</h2>
+      <p>Adds <code>locale_country_mismatch</code> (5 points, low) on request profile and
+        <code>ip_blacklisted</code> (8 points, low) on VPN / proxy / Tor intelligence, from the
+        locale and IP agreement work (#103). The language-country reason scores only when the
+        IP country is known, at least one language tag names a country, and none of them is
+        the IP country; travel, expats and multilingual setups mismatch legitimately, so it
+        warns at low weight and never fails the check on its own. The spam-list reason is
+        separate from <code>ip_abuser</code>: SpamCop and PSBL are queried over
+        DNS-over-HTTPS for public IPv4 addresses, and both name an address for spam it sent.
+        Lists that name residential or dynamic addresses are not queried, and a lookup that
+        could not run scores nothing. Both reasons' <code>since</code> stays
+        <code>master</code> until the next release.</p>
     </section>
 
     <section class="panel card card-stamp">

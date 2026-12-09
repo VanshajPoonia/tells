@@ -119,6 +119,7 @@ This is not a "nothing leaves your browser" checker. Scoring happens on the serv
 
 - The page runs its checks on load and posts the readings to `/api/report`. The Worker scores them and returns the report. Unless the visitor opts out, it also keeps a redacted copy of the report for 90 days (see below). Workers observability is off in `wrangler.json`, so there are no request logs.
 - The Worker sends the visitor's IP address, and nothing else, to ipapi.is to check for datacenter, proxy, VPN and Tor addresses. `/api/check` and `/api/report` both do this; `/api/ping` does not. Set `IP_INTEL_PROVIDER=none` to turn it off.
+- The Worker also checks a public IPv4 address against two spam lists, SpamCop and PSBL, by sending the reversed address as a DNS query to Cloudflare's DNS-over-HTTPS resolver. Only lists that name an address for spam it sent are queried, never lists that name residential or dynamic addresses. Set `IP_BLACKLIST_PROVIDER=none` to turn this off on its own; `IP_INTEL_PROVIDER=none` turns it off too.
 - The WebRTC check asks Google's public STUN server (`stun.l.google.com`) for the browser's address, as any WebRTC page can.
 - Once a probe site is set up for the tracker-blocking check (none is yet), the page loads a hidden frame from that site. The frame writes one fixed test cookie, reads it back and deletes it, and tells the page only allowed, kept per site or blocked. Turning it on adds this to the footer.
 
