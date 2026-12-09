@@ -266,6 +266,43 @@ describe("verdict card fields", () => {
     expect(row.result).toMatch(/^webdriver: false/);
     const extensions = { ...goodClient, surfaces: { extensions: { enabled: true, detectedCount: 1, checked: 10 } } };
     expect(byName(buildCheckRows(report({ client: extensions })))["Fingerprint surfaces"]).toMatchObject({ status: "pass", summary: "1 of 10 extensions visible" });
+    const safari = { ...goodClient, surfaces: { extensions: { enabled: true, detectedCount: 0, checked: 0, idProbing: "unsupported" } } };
+    expect(byName(buildCheckRows(report({ client: safari })))["Fingerprint surfaces"].summary).toBe("Extension ids are not probed in this browser");
+    const detailed = {
+      ...goodClient,
+      surfaces: {
+        extensions: {
+          enabled: true,
+          method: "both",
+          idProbing: "ran",
+          browserFamily: "chromium",
+          catalog_version: "1.0.1",
+          detectedCount: 1,
+          checked: 10,
+          budgetSkipped: 0,
+          results: [{ name: "1Password", detected: true, category: "password_manager", kind: "fetch" }]
+        }
+      }
+    };
+    const detailedSummary = byName(buildCheckRows(report({ client: detailed })))["Fingerprint surfaces"].summary;
+    expect(detailedSummary).toContain("ID probes and side effects");
+    expect(detailedSummary).toContain("1 of 10 named extensions visible");
+    expect(detailedSummary).toContain("A password manager is present, which is typical of real users.");
+    const safariDetail = {
+      ...goodClient,
+      surfaces: {
+        extensions: {
+          enabled: true,
+          method: "id_free",
+          idProbing: "unsupported",
+          browserFamily: "safari",
+          detectedCount: 0,
+          checked: 0
+        }
+      }
+    };
+    expect(byName(buildCheckRows(report({ client: safariDetail })))["Fingerprint surfaces"].summary)
+      .toBe("Side effects only: Safari cannot be ID-probed.");
   });
 
   it("summarises a flagged check in plain words and keeps the server message as the finding", () => {
@@ -313,6 +350,7 @@ describe("verdict card fields", () => {
       proxyHeaders: { via: "1.1 proxy" },
       datacenterHeuristic: { isLikelyDatacenter: true },
       ipIntel: { normalized: { isTor: true, isProxy: true, isVpn: true, isDatacenter: true, isAbuser: true, isCrawler: true, fraudScore: 90 } },
+      ipBlacklist: { enabled: true, checked: true, listed: true, hits: ["SpamCop"], lists: [], reason: null },
       cloudflareBotManagement: { available: true, score: 10, verifiedBot: false },
       cf: { clientTcpRtt: 10 }
     }, {
@@ -323,7 +361,8 @@ describe("verdict card fields", () => {
         prototypeChecks: { nativeGetterFailures: ["webdriver"] },
         pluginsConsistency: { referenceMismatch: true },
         permissions: { notifications: { state: "default", permission: "default" } },
-        screen: { innerWidth: 800, innerHeight: 600, outerWidth: 0, outerHeight: 0 }
+        screen: { innerWidth: 800, innerHeight: 600, outerWidth: 0, outerHeight: 0 },
+        doNotTrack: "1"
       },
       automation: { present: ["__nightmare"], cdpSerializationSignal: true },
       tells: {
@@ -333,7 +372,7 @@ describe("verdict card fields", () => {
         input: { untrusted: 1, trustedWhileHidden: 1 }
       },
       consistency: Object.fromEntries([
-        "uaPlatformMismatch", "workerPlatformMismatch", "iframePlatformMismatch", "timezoneMismatch", "screenViewportImpossible",
+        "uaPlatformMismatch", "workerPlatformMismatch", "iframePlatformMismatch", "timezoneMismatch", "localeCountryMismatch", "screenViewportImpossible",
         "userAgentMismatch", "acceptLanguageMismatch", "clientHintPlatformMismatch", "clientHintMobileMismatch",
         "clientHintHighEntropyMismatch", "userAgentDataHighEntropyMismatch", "mobileTouchMismatch"
       ].map((key) => [key, flagged])),
@@ -346,6 +385,7 @@ describe("verdict card fields", () => {
         }
       },
       network: { webrtc: { publicIpLeakDifferentFromServer: true }, ping: { medianMs: 900, memorySamples: [heap] } },
+      trackerBlocking: { thirdPartyCookies: { status: "blocked" } },
       behavior: {
         score: 0.1,
         summary: {

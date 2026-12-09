@@ -35,9 +35,7 @@
       <a class="product-name" href="/" aria-label="Tells, the bot detection test">Tells</a>
       <nav class="site-nav" aria-label="Blowhorn">
         <ul>
-          <li><a href="https://blowhorn.ai/">What is Blowhorn</a></li>
-          <li><a href="https://blowhorn.ai/docs/">Docs</a></li>
-          <li><a href="/insights/">Insights</a></li>
+          <li><a href="/insights/">Tells Insights</a></li>
         </ul>
       </nav>
       <a class="button-primary site-cta" href="https://blowhorn.ai/download/">Get Blowhorn</a>
@@ -50,7 +48,7 @@
     <p class="lede">Each check has a page here: what it reads, how Pass, Warning, Fail and Not available are decided, and the points a finding subtracts.
       The same list is the machine-readable catalog
       <a href="https://github.com/blowhorn-ai/tells/blob/master/schemas/check-catalog.json"><code>schemas/check-catalog.json</code></a>,
-      catalog version 1.0.3. <a href="/checks/changelog/">Changelog</a>.</p>
+      catalog version 1.0.7. <a href="/checks/changelog/">Changelog</a>.</p>
     <section class="panel card card-field">
       <h2>How a result is decided</h2>
       <p>Every check ends in one of four states. <strong>Pass</strong>: the readings were
@@ -85,10 +83,11 @@
           <li><a href="/checks/request-profile/"><strong>Request profile</strong></a>: Request and browser describe the same browser on the same platform.</li>
           <li><a href="/checks/proxy-indicators/"><strong>Proxy indicators</strong></a>: Only Cloudflare's normal forwarding headers, or none at all.</li>
           <li><a href="/checks/datacenter-pattern/"><strong>Datacenter pattern</strong></a>: The owner reads as a consumer or business ISP.</li>
-          <li><a href="/checks/vpn-proxy-tor/"><strong>VPN / proxy / Tor intelligence</strong></a>: No flags raised.</li>
+          <li><a href="/checks/vpn-proxy-tor/"><strong>VPN / proxy / Tor intelligence</strong></a>: No flags raised and no spam-list hit.</li>
           <li><a href="/checks/tls-fingerprint/"><strong>TLS fingerprint</strong></a>: Tells displays the fingerprint but does not score it: on its own it identifies a class of software, not a culprit.</li>
           <li><a href="/checks/browser-fingerprint/"><strong>Browser fingerprint</strong></a>: Both probes rendered and hashed normally.</li>
           <li><a href="/checks/fingerprint-protection/"><strong>Fingerprint protection</strong></a>: Every surface read steadily, or some were randomized or blocked. Randomized and blocked surfaces are named in the result but cost nothing, because privacy browsers and anti-detection browsers both randomize.</li>
+          <li><a href="/checks/tracker-blocking/"><strong>Tracker blocking</strong></a>: Always. The result says whether third-party cookies were allowed, kept per site or blocked, and whether Do Not Track is on. Blocked means the frame could not keep the test cookie. Kept per site means it kept the cookie but reported no access to its own cookies, which is how a browser that partitions third-party cookies answers, Firefox among them by default. Neither costs points, because privacy settings are not a bot signal.</li>
           <li><a href="/checks/fingerprint-surfaces/"><strong>Fingerprint surfaces</strong></a>: The surfaces are reported, not scored on their own. Their weight is in combination: each is a small fact, and together they single out one browser in a crowd.</li>
           <li><a href="/checks/performance-memory/"><strong>Performance memory pings</strong></a>: Every sample is physically plausible.</li>
           <li><a href="/checks/worker-consistency/"><strong>Worker consistency</strong></a>: Every context that answered agrees.</li>

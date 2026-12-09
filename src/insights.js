@@ -1,4 +1,5 @@
 import { CARD_ART } from "./card-art.js";
+import { INFO_REASONS } from "./report-catalog.js";
 // The insights report (blowhorn-ai/tells#107): cards computed from the daily aggregates in agg_counts.
 // Everything here reads aggregate counts only. No card holds anything from one visitor.
 
@@ -89,7 +90,9 @@ export function buildInsights(rows, windowDays, now = new Date()) {
 
   const cards = [];
 
-  const reasons = top(dim("reason"), 12).map((r) => ({ id: r.k, runs: r.n, share: pct(r.n, total) }));
+  // Days aggregated before a reason became info still count it, so the cards filter here too.
+  const tell = (id) => !INFO_REASONS.has(id);
+  const reasons = top(dim("reason").filter((r) => tell(r.k)), 12).map((r) => ({ id: r.k, runs: r.n, share: pct(r.n, total) }));
   if (reasons.length) {
     cards.push(card("reasons", "What gives a bot away", `The most common tell, ${reasons[0].id}, fired in ${reasons[0].share}% of runs`, { reasons }));
   }
@@ -100,7 +103,7 @@ export function buildInsights(rows, windowDays, now = new Date()) {
   const human = classes.find((c) => c.class === "likely_human")?.share || 0;
   cards.push(card("verdicts", "How runs score", `${human}% of runs scored as likely human`, { classes, histogram }));
 
-  const pairs = top(dim("pair"), 10).map((p) => {
+  const pairs = top(dim("pair").filter((p) => p.k.split("|").every(tell)), 10).map((p) => {
     const [a, b] = p.k.split("|");
     return { a, b, runs: p.n, share: pct(p.n, total) };
   });

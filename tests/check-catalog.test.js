@@ -102,6 +102,7 @@ const triggers = {
   ip_datacenter: () => reason({ ipIntel: { normalized: { isDatacenter: true } } }, undefined, "ip_datacenter"),
   ip_crawler: () => reason({ ipIntel: { normalized: { isCrawler: true } } }, undefined, "ip_crawler"),
   ip_abuser: () => reason({ ipIntel: { normalized: { isAbuser: true } } }, undefined, "ip_abuser"),
+  ip_blacklisted: () => reason({ ipBlacklist: { enabled: true, checked: true, listed: true, hits: ["SpamCop"], lists: [], reason: null } }, undefined, "ip_blacklisted"),
   ipqs_high_fraud_score: () => reason({ ipIntel: { normalized: { fraudScore: 90 } } }, undefined, "ipqs_high_fraud_score"),
   managed_bot_score_low: () => reason({ cloudflareBotManagement: { available: true, score: 10, verifiedBot: false } }, undefined, "managed_bot_score_low"),
   managed_bot_score_borderline: () => reason({ cloudflareBotManagement: { available: true, score: 40, verifiedBot: false } }, undefined, "managed_bot_score_borderline"),
@@ -120,6 +121,8 @@ const triggers = {
   canvas_error: () => reason({}, quietClient({ fingerprints: { canvas: { error: "blocked" } } }), "canvas_error"),
   fingerprint_context_inconsistent: () => reason({}, quietClient({ fingerprints: { stability: { canvas: stability({ workerMatch: false }) } } }), "fingerprint_context_inconsistent"),
   fingerprint_randomized: () => reason({}, quietClient({ fingerprints: { stability: { canvas: stability({ distinct: 3 }) } } }), "fingerprint_randomized"),
+  third_party_cookies_blocked: () => reason({}, quietClient({ trackerBlocking: { thirdPartyCookies: { status: "blocked", storageAccess: false } } }), "third_party_cookies_blocked"),
+  do_not_track_on: () => reason({}, quietClient({ browser: { doNotTrack: "1" } }), "do_not_track_on"),
   performance_memory_anomaly: () => reason({}, quietClient({
     network: { ping: { memorySamples: [{ supported: true, t: 1, usedJSHeapSize: 20, totalJSHeapSize: 10, jsHeapSizeLimit: 256 * 1024 * 1024, usedRatio: 0.5 }] } }
   }), "performance_memory_anomaly"),
@@ -154,6 +157,7 @@ const triggers = {
   ua_data_high_entropy_mismatch: () => reason({}, quietClient({ consistency: { userAgentDataHighEntropyMismatch: { platform: ["macOS", "Linux"] } } }), "ua_data_high_entropy_mismatch"),
   ua_platform_mismatch: () => reason({}, quietClient({ consistency: { uaPlatformMismatch: { userAgent: "Mac", platform: "Linux" } } }), "ua_platform_mismatch"),
   timezone_mismatch: () => reason({}, quietClient({ consistency: { timezoneMismatch: { browserTimezone: "UTC", ipTimezone: "America/Chicago" } } }), "timezone_mismatch"),
+  locale_country_mismatch: () => reason({}, quietClient({ consistency: { localeCountryMismatch: { ipCountry: "DE", localeRegions: ["US"] } } }), "locale_country_mismatch"),
   behavior_score_low: () => reason({}, quietClient({ behavior: behaviorFrom([], 100) }), "behavior_score_low"),
   behavior_no_input: () => reason({}, quietClient({ behavior: behaviorFrom([], 5000) }), "behavior_no_input"),
   behavior_score_borderline: () => reason({}, quietClient({

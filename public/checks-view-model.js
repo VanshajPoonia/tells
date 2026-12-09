@@ -1,6 +1,8 @@
+import { buildExtensionInsights, extensionMethodLabel } from "./extension-insights.js";
 import { STABILITY_SURFACES } from "./fingerprint-stability.js";
 import { INTERACTION_CHECK_IDS } from "./interaction-checks.js";
 import { buildWebRtcComparison, buildWorkerConsistencyRows } from "./report-view-model.js";
+import { doNotTrackState, thirdPartyCookieStatus } from "./tracker-blocking.js";
 
 // One row per check: what was observed, and a pass/warn/fail/n.a. status taken from
 // the reasons the server scored against that check.
@@ -18,7 +20,7 @@ export const CHECKS = [
     group: "fingerprint",
     pass: "Headers and client hints agree",
     slug: "request-profile",
-    reasons: ["server_missing_ua", "missing_user_agent", "automation_user_agent", "library_user_agent", "missing_accept", "missing_accept_language", "missing_client_hints", "body_without_content_type", "request_client_ua_mismatch", "accept_language_mismatch", "client_hint_platform_mismatch", "client_hint_mobile_mismatch", "client_hint_high_entropy_mismatch", "ua_data_high_entropy_mismatch", "ua_platform_mismatch", "timezone_mismatch"],
+    reasons: ["server_missing_ua", "missing_user_agent", "automation_user_agent", "library_user_agent", "missing_accept", "missing_accept_language", "missing_client_hints", "body_without_content_type", "request_client_ua_mismatch", "accept_language_mismatch", "client_hint_platform_mismatch", "client_hint_mobile_mismatch", "client_hint_high_entropy_mismatch", "ua_data_high_entropy_mismatch", "ua_platform_mismatch", "timezone_mismatch", "locale_country_mismatch"],
     observe: ({ server }) => join([
       describeUserAgent(server.userAgent),
       server.cf?.httpProtocol,
@@ -57,9 +59,9 @@ export const CHECKS = [
   {
     name: "VPN / proxy / Tor intelligence",
     group: "fingerprint",
-    pass: "No VPN, proxy or Tor flags",
+    pass: "No VPN, proxy, Tor or spam-list flags",
     slug: "vpn-proxy-tor",
-    reasons: ["ip_vpn", "ip_proxy", "ip_tor", "ip_datacenter", "ip_crawler", "ip_abuser", "ipqs_high_fraud_score"],
+    reasons: ["ip_vpn", "ip_proxy", "ip_tor", "ip_datacenter", "ip_crawler", "ip_abuser", "ip_blacklisted", "ipqs_high_fraud_score"],
     available: ({ server }) => server.ipIntel?.enabled === true && !server.ipIntel?.error,
     unavailable: ({ server }) => server.ipIntel?.error ? na("lookup failed", "IP reputation lookup failed") : na("lookup off", "IP reputation lookup is off"),
     observe: ({ server }) => {
@@ -67,7 +69,14 @@ export const CHECKS = [
       const raised = [["VPN", flags.isVpn], ["proxy", flags.isProxy], ["Tor", flags.isTor], ["hosting", flags.isDatacenter], ["crawler", flags.isCrawler], ["abuser", flags.isAbuser]]
         .filter(([, on]) => on === true)
         .map(([label]) => label);
-      return raised.length ? `flagged: ${raised.join(", ")}` : "no VPN, proxy, Tor or hosting flags";
+      const blacklist = server.ipBlacklist;
+      const spamList = blacklist?.listed
+        ? `spam-listed: ${(blacklist.hits || []).join(", ")}`
+        : blacklist?.checked ? "no spam-list hit" : null;
+      return join([
+        raised.length ? `flagged: ${raised.join(", ")}` : "no VPN, proxy, Tor or hosting flags",
+        spamList
+      ]);
     }
   },
   {
@@ -146,9 +155,29 @@ export const CHECKS = [
     }
   },
   {
+    name: "Tracker blocking",
+    group: "fingerprint",
+    // Info only: blocked third-party cookies and Do Not Track name themselves in the result and cost nothing.
+    pass: ({ client, server }) => trackerPassSummary(client, server),
+    slug: "tracker-blocking",
+    reasons: [],
+    available: ({ client }) => Boolean(client?.browser),
+    observe: ({ client, server }) => {
+      const cookies = client.trackerBlocking?.thirdPartyCookies;
+      const dnt = doNotTrackState(client.browser.doNotTrack, server?.headers?.dnt);
+      const gpc = client.browser.globalPrivacyControl;
+      return join([
+        `third-party cookies ${thirdPartyCookieStatus(client.trackerBlocking).replaceAll("_", " ")}`,
+        typeof cookies?.storageAccess === "boolean" ? `storage access ${cookies.storageAccess}` : null,
+        `DNT ${dnt.page ?? "unset"}${dnt.header ? `, header ${dnt.header}` : ""}`,
+        typeof gpc === "boolean" ? `GPC ${gpc ? "on" : "off"}` : null
+      ]);
+    }
+  },
+  {
     name: "Fingerprint surfaces",
     group: "fingerprint",
-    pass: ({ client }) => client?.surfaces?.extensions?.enabled ? `${client.surfaces.extensions.detectedCount || 0} of ${client.surfaces.extensions.checked || 0} extensions visible` : "Extension probe did not run",
+    pass: ({ client }) => extensionSurfaceSummary(client?.surfaces?.extensions),
     slug: "fingerprint-surfaces",
     reasons: [],
     available: ({ client }) => Boolean(client?.surfaces),
@@ -156,7 +185,7 @@ export const CHECKS = [
       const surfaces = client.surfaces;
       const extensions = surfaces.extensions;
       return join([
-        extensions?.enabled ? `${extensions.detectedCount || 0} of ${extensions.checked || 0} extensions found` : null,
+        extensions?.enabled ? extensionSurfaceSummary(extensions) : null,
         surfaces.speechSynthesis?.supported ? plural(surfaces.speechSynthesis.count || 0, "voice") : null,
         surfaces.devtools ? `DevTools ${surfaces.devtools.isOpen ? "open" : "closed"}` : null
       ]);
@@ -300,6 +329,42 @@ export function buildCheckRows(report) {
 }
 
 // A check that could not run: result is the short raw reason (details only), summary the plain sentence.
+function extensionSurfaceSummary(extensions) {
+  if (!extensions?.enabled || Array.isArray(extensions)) return "Extension probe did not run";
+  if (!extensions.method && !extensions.catalog_version && !(Array.isArray(extensions.insights) && extensions.insights.length)) {
+    if (extensions.idProbing === "unsupported") return "Extension ids are not probed in this browser";
+    if (extensions.idProbing === "refused") return "Extension id probes were not run";
+    return `${extensions.detectedCount || 0} of ${extensions.checked || 0} extensions visible`;
+  }
+  const method = extensionMethodLabel(extensions.method);
+  const found = Number.isInteger(extensions.detectedCount) ? extensions.detectedCount : 0;
+  const checked = Number.isInteger(extensions.checked) ? extensions.checked : 0;
+  const count = `${found} of ${checked} named extensions visible`;
+  const insights = Array.isArray(extensions.insights) && extensions.insights.length
+    ? extensions.insights
+    : buildExtensionInsights(extensions);
+  if (extensions.idProbing === "unsupported") {
+    const browser = insights.find((item) => item.id === "safari_unsupported" || item.id === "firefox_unsupported");
+    const line = browser ? firstSentence(browser.text) : "Extension ids are not probed in this browser.";
+    return `${method}: ${line}`;
+  }
+  if (extensions.idProbing === "refused") {
+    return `${method}: Extension id probes were not run. ${count}.`;
+  }
+  const notable = insights.find((item) => !["count", "partial_probe", "id_free_pass"].includes(item.id));
+  if (notable) return `${method}: ${count}. ${firstSentence(notable.text)}`;
+  const countInsight = insights.find((item) => item.id === "count");
+  if (Number(extensions.budgetSkipped) > 0 && countInsight) return `${method}: ${countInsight.text}`;
+  return `${method}: ${count}.`;
+}
+
+function firstSentence(text) {
+  const value = String(text || "").trim();
+  const end = value.indexOf(". ");
+  if (end === -1) return value;
+  return value.slice(0, end + 1);
+}
+
 function na(result, summary) {
   return { result, summary };
 }
@@ -333,6 +398,7 @@ export const REASON_PLAIN = {
   ip_vpn: "VPN address",
   ip_datacenter: "Hosting or datacenter address",
   ip_abuser: "Address flagged for abuse",
+  ip_blacklisted: "Address is on a spam blacklist",
   ip_crawler: "Crawler address",
   ipqs_high_fraud_score: "High fraud score for this address",
   managed_bot_score_low: "Bot score is low",
@@ -346,6 +412,7 @@ export const REASON_PLAIN = {
   worker_platform_mismatch: "Worker reports a different platform",
   iframe_platform_mismatch: "Frame reports a different platform",
   timezone_mismatch: "Timezone does not match the IP location",
+  locale_country_mismatch: "Language region does not match the IP country",
   screen_viewport_impossible: "Window is larger than the screen",
   request_client_ua_mismatch: "Request and browser user agents differ",
   accept_language_mismatch: "Language headers differ from the browser",
@@ -364,6 +431,8 @@ export const REASON_PLAIN = {
   canvas_error: "Canvas drawing blocked or failed",
   fingerprint_context_inconsistent: "Fingerprint differs between the page and a worker",
   fingerprint_randomized: "Fingerprint randomized, as privacy browsers do",
+  third_party_cookies_blocked: "Third-party cookies blocked, as privacy settings do",
+  do_not_track_on: "Do Not Track is on",
   webrtc_public_ip_mismatch: "WebRTC address differs from the request",
   browser_edge_latency_gap: "Timing disagrees with the connection",
   performance_memory_anomaly: "Heap readings look impossible",
@@ -466,6 +535,20 @@ function shortRenderer(renderer) {
 }
 
 const STABILITY_WORDS = { canvas: "canvas", webgl: "WebGL", audio: "audio", fonts: "fonts", voices: "voices" };
+
+const THIRD_PARTY_COOKIE_WORDS = {
+  allowed: "Third-party cookies allowed",
+  partitioned: "Third-party cookies kept per site",
+  blocked: "Third-party cookies blocked",
+  not_measured: "Third-party cookies not measured",
+  failed: "Third-party cookies not measured"
+};
+
+function trackerPassSummary(client, server) {
+  const cookies = THIRD_PARTY_COOKIE_WORDS[thirdPartyCookieStatus(client?.trackerBlocking)];
+  const dnt = doNotTrackState(client?.browser?.doNotTrack, server?.headers?.dnt);
+  return `${cookies}, Do Not Track ${dnt.on ? "on" : "off"}`;
+}
 
 function stabilityPassSummary(stability) {
   const named = (classes) => STABILITY_SURFACES.filter((surface) => classes.includes(stability[surface]?.classification)).map((surface) => STABILITY_WORDS[surface]);

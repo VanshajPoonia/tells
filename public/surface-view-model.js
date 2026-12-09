@@ -1,3 +1,5 @@
+import { PARTIAL_PROBE_NOTE } from "./collect-extensions.js";
+import { buildExtensionInsights } from "./extension-insights.js";
 import { bool, formatBytes, formatMs } from "./utils.js";
 
 export function buildSurfaceSummary(report) {
@@ -141,13 +143,60 @@ export function buildVoicePolicySummary(report) {
 export function buildExtensionProbeSummary(report) {
   const extensions = report?.client?.surfaces?.extensions || {};
   const results = Array.isArray(extensions.results) ? extensions.results : [];
+  const detected = Array.isArray(extensions.detected)
+    ? extensions.detected
+    : results.filter((item) => item?.detected);
+  const inconclusive = inconclusiveRows(extensions, results);
+  const insights = Array.isArray(extensions.insights) && extensions.insights.length
+    ? extensions.insights
+    : buildExtensionInsights(extensions);
   return {
     enabled: extensions.enabled === true,
-    checked: extensions.checked || results.length,
-    detectedCount: extensions.detectedCount || results.filter((item) => item.detected).length,
+    checked: extensions.checked ?? results.length,
+    detectedCount: extensions.detectedCount ?? detected.length,
     results,
-    detected: results.filter((item) => item.detected)
+    detected,
+    inconclusive,
+    browserFamily: extensions.browserFamily || null,
+    idProbing: extensions.idProbing || null,
+    method: extensions.method || null,
+    catalogVersion: extensions.catalog_version || null,
+    probeTimeoutMs: finiteNumber(extensions.probe_timeout_ms),
+    batchSize: finiteNumber(extensions.batch_size),
+    globalBudgetMs: finiteNumber(extensions.global_budget_ms),
+    limitations: Array.isArray(extensions.limitations) ? extensions.limitations : [],
+    idFreeClasses: idFreeLabels(extensions.idFree || {}),
+    budgetSkipped: extensions.budgetSkipped || 0,
+    note: extensions.note || PARTIAL_PROBE_NOTE,
+    insights
   };
+}
+
+function inconclusiveRows(extensions, results) {
+  if (Array.isArray(extensions.inconclusive)) return extensions.inconclusive;
+  return results.filter((row) => row && row.detected === false).map((row) => {
+    const item = { name: row.name || "Probe not started", reason: row.reason || "miss" };
+    if (row.product_id) item.product_id = row.product_id;
+    if (row.store) item.store = row.store;
+    if (row.category) item.category = row.category;
+    return item;
+  });
+}
+
+function finiteNumber(value) {
+  return Number.isFinite(Number(value)) ? Number(value) : null;
+}
+
+function idFreeLabels(idFree) {
+  const labels = [];
+  for (const hit of Array.isArray(idFree.schemeHits) ? idFree.schemeHits : []) {
+    if (!hit?.count) continue;
+    labels.push(`${hit.count} ${hit.class || "extension scheme url"}`);
+  }
+  if (idFree.contentBlocker?.active && idFree.contentBlocker.class) {
+    labels.push(idFree.contentBlocker.class);
+  }
+  return labels;
 }
 
 function formatDevtools(devtools) {

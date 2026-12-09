@@ -48,6 +48,85 @@ describe("redactReport", () => {
     }
   });
 
+  it("does not store extension probe names, ids, or urls", () => {
+    const report = {
+      ...sample,
+      client: {
+        ...sample.client,
+        surfaces: {
+          extensions: {
+            enabled: true,
+            detectedCount: 2,
+            detected: [
+              {
+                name: "Grammarly",
+                url: "chrome-extension://kbfnbcaeplbcioakkpcpgfkobkghlhen/src/css/Grammarly-fonts.styles.css",
+                kind: "style"
+              },
+              {
+                name: "1Password",
+                url: "chrome-extension://aeblfdkhhhdcdjpifhhbdiojplfjncoa/app/app.html",
+                kind: "fetch"
+              }
+            ],
+            results: [
+              {
+                name: "uBlock Origin",
+                detected: false,
+                kind: "image",
+                category: "content_blocker",
+                url: "safari-web-extension://aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee/page.html"
+              }
+            ],
+            inconclusive: [
+              { name: "uBlock Origin", reason: "miss", category: "content_blocker", product_id: "ublock-origin" }
+            ],
+            idFree: {
+              schemeHits: [{ scheme: "moz-extension", count: 1, class: "firefox extension scheme url" }],
+              contentBlocker: { active: true, class: "a content blocker appears to be active" }
+            },
+            insights: [
+              { id: "password_manager", text: "A password manager is present, which is typical of real users." },
+              { id: "content_blocker", text: "A content blocker is hiding bait elements." },
+              { id: "writing_assistant", text: "A writing assistant is present, which is typical of real users and is not a bot signal." }
+            ],
+            browserFamily: "chromium",
+            detectedCount: 2
+          }
+        }
+      },
+      detections: [
+        { name: "Fingerprint surfaces", status: "checked", notes: "Grammarly insight sentence should not be stored" }
+      ]
+    };
+    const text = JSON.stringify(redactReport(report, RUN, new Date("2026-11-25T12:00:00Z")));
+    for (const secret of [
+      "Grammarly",
+      "1Password",
+      "uBlock Origin",
+      "kbfnbcaeplbcioakkpcpgfkobkghlhen",
+      "aeblfdkhhhdcdjpifhhbdiojplfjncoa",
+      "chrome-extension://",
+      "Grammarly-fonts",
+      "moz-extension",
+      "content blocker",
+      "password_manager",
+      "writing_assistant",
+      "content_blocker",
+      "ublock-origin",
+      "A password manager is present",
+      "A content blocker is hiding bait elements.",
+      "A writing assistant is present",
+      "safari-web-extension://",
+      "detected_count",
+      "blocker_active",
+      "browser_family"
+    ]) {
+      expect(text, secret).not.toContain(secret);
+    }
+    expect(text).not.toContain("insight sentence should not be stored");
+  });
+
   it("names user agents by family", () => {
     expect(uaFamily("Mozilla/5.0 Firefox/130.0")).toBe("Firefox 130");
     expect(uaFamily("curl/8.0")).toBe("Other");

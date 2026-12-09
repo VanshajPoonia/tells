@@ -50,6 +50,19 @@ describe("buildInsights", () => {
     expect(get("browsers").data.overall_flagged_share).toBe(40);
   });
 
+  it("leaves reasons that score no points out of the tell cards", () => {
+    const info = buildInsights([
+      ...rows,
+      row("reason", "third_party_cookies_blocked", 70), row("reason", "do_not_track_on", 40),
+      row("pair", "do_not_track_on|third_party_cookies_blocked", 35),
+      row("pair", "third_party_cookies_blocked|ua_mismatch", 25)
+    ], 30, NOW);
+    const get = (id) => info.cards.find((c) => c.id === id);
+    expect(get("reasons").data.reasons.map((r) => r.id)).toEqual(["ua_mismatch", "missing_accept"]);
+    expect(get("reasons").headline).toContain("ua_mismatch");
+    expect(get("pairs").data.pairs.map((p) => `${p.a}|${p.b}`)).toEqual(["missing_accept|ua_mismatch"]);
+  });
+
   it("ranks standouts by excess over the overall rate, with no cut-off", () => {
     const standouts = out.cards.find((c) => c.id === "standouts").data.standouts;
     const headless = standouts.find((s) => s.cohort === "HeadlessChrome on Linux");

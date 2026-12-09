@@ -153,6 +153,25 @@ for (const colorScheme of ["dark", "light"]) {
         expect(text.length).toBeGreaterThan(5);
         for (const item of text) expect(item.ratio, `${item.selector} "${item.text}"`).toBeGreaterThanOrEqual(4.5);
       });
+
+      test("text inside a paper card stays legible", async ({ page }) => {
+        // cards.css paints the paper card cream with near-black ink in both themes; stand in for
+        // those two properties only (the rest of the card comes from the page's own tokens). The
+        // contribute heading is an h3, whose --ink-soft must come from the paper card's light
+        // token set, not the dark page's pale one.
+        await page.addInitScript(() => {
+          document.addEventListener("DOMContentLoaded", () => {
+            const style = document.createElement("style");
+            style.textContent = ".card-paper { background: #FFF6E0; color: #1E2117; }";
+            document.head.append(style);
+          });
+        });
+        await page.goto("/checks/");
+        const text = await page.evaluate(contrastOf, [".card-paper h2", ".card-paper h3", ".card-paper p", ".card-paper a"]);
+        expect(text.length).toBeGreaterThan(5);
+        expect(text.some((item) => item.text.startsWith("Think the test is wrong"))).toBe(true);
+        for (const item of text) expect(item.ratio, `${item.selector} "${item.text}"`).toBeGreaterThanOrEqual(4.5);
+      });
     });
   }
 }
@@ -301,5 +320,33 @@ test.describe("independent panel controls", () => {
 
     await expect(expandAll).toBeDisabled();
     await expect(collapseAll).toBeEnabled();
+  });
+
+  test("a bulk button that becomes disabled stays live so the cursor updates in place", async ({ page }) => {
+    const collapseAll = page.locator("#collapseAllBtn");
+
+    // Click with the pointer resting on the button, so it disables under the pointer.
+    await collapseAll.hover();
+    await collapseAll.click();
+
+    // aria-disabled, not the disabled property: a natively disabled button stops
+    // receiving pointer events, so the browser keeps the old hand cursor until the
+    // pointer moves.
+    await expect(collapseAll).toHaveAttribute("aria-disabled", "true");
+    await expect(collapseAll).not.toHaveAttribute("disabled", /.*/);
+    await expect(collapseAll).toBeDisabled();
+    expect(await collapseAll.evaluate((el) => getComputedStyle(el).cursor)).toBe("not-allowed");
+
+    // A click that reaches the disabled button does nothing.
+    await collapseAll.dispatchEvent("click");
+    for (const selector of diagnosticPanels) {
+      await expect(page.locator(selector)).not.toHaveAttribute("open", "");
+    }
+    await expect(collapseAll).toHaveAttribute("aria-disabled", "true");
+
+    // The other button is enabled again and shows the pointer cursor.
+    const expandAll = page.locator("#expandAllBtn");
+    await expect(expandAll).toHaveAttribute("aria-disabled", "false");
+    expect(await expandAll.evaluate((el) => getComputedStyle(el).cursor)).not.toBe("not-allowed");
   });
 });

@@ -3,6 +3,8 @@
 //   node scripts/capture-fixture.mjs report.json --id brave-1-73-macos-15 --kind human \
 //     --browser Brave --browser-version 1.73 --os macOS --os-version 15.1 \
 //     --privacy "Shields: block fingerprinting (strict)"
+//
+// For an automation tool that Tells does not catch yet, add --expected suspicious or --expected likely_human.
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -19,7 +21,8 @@ export const MANIFEST_PATH = `${CAPTURES_DIR}/manifest.json`;
 // Headers a browser sends on its own. The rest carry the client IP and location or describe this request.
 const KEPT_HEADER = /^(user-agent|accept|accept-language|accept-encoding|dnt|sec-gpc|priority|cache-control|pragma|upgrade-insecure-requests|sec-ch-[a-z0-9-]+|sec-fetch-[a-z0-9-]+)$/;
 
-// Added by the Worker, which derives them again. timezoneMismatch needs the IP, which a fixture lacks.
+// Added by the Worker, which derives them again. timezoneMismatch and localeCountryMismatch
+// need the IP, which a fixture lacks.
 const SERVER_CONSISTENCY_KEYS = [
   "userAgentMismatch",
   "acceptLanguageMismatch",
@@ -28,7 +31,8 @@ const SERVER_CONSISTENCY_KEYS = [
   "clientHintHighEntropyMismatch",
   "userAgentDataHighEntropyMismatch",
   "mobileTouchMismatch",
-  "timezoneMismatch"
+  "timezoneMismatch",
+  "localeCountryMismatch"
 ];
 
 // WebRTC keeps only whether it ran. Candidates and addresses identify the visitor.
@@ -110,11 +114,12 @@ export function redactClient(original) {
   return { client, removedFields };
 }
 
-export function buildManifestEntry({ id, kind, browser, browserVersion, os, osVersion, privacy = [], captured }, redaction) {
+export function buildManifestEntry({ id, kind, browser, browserVersion, os, osVersion, privacy = [], captured, expected }, redaction) {
   return {
     id,
     file: `${id}.json`,
     kind,
+    ...(expected ? { expectedClassification: expected } : {}),
     browser: { name: browser, version: browserVersion },
     os: { name: os, version: osVersion },
     privacySettings: privacy,
@@ -147,7 +152,8 @@ function main(argv) {
       os: { type: "string" },
       "os-version": { type: "string" },
       privacy: { type: "string", multiple: true },
-      captured: { type: "string" }
+      captured: { type: "string" },
+      expected: { type: "string" }
     }
   });
   if (positionals.length !== 1) throw new Error("Usage: node scripts/capture-fixture.mjs <report.json> --id <id> --kind human|automation ...");
@@ -162,7 +168,8 @@ function main(argv) {
     os: values.os,
     osVersion: values["os-version"],
     privacy: values.privacy || [],
-    captured: values.captured || new Date().toISOString().slice(0, 10)
+    captured: values.captured || new Date().toISOString().slice(0, 10),
+    expected: values.expected
   }, redaction);
 
   const manifestFile = join(root, MANIFEST_PATH);

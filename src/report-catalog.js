@@ -1,11 +1,17 @@
 // The reports catalog: a redacted record of each visitor report, kept so the checks can be reported on later.
 // Redaction is an allow list. Nothing is copied that is not named here: no IP address, no headers, no WebRTC
-// candidates, no fingerprint values, no URLs and no referrer.
+// candidates, no fingerprint values, no URLs and no referrer. Extension discovery is not named here either:
+// no product names, ids, URLs, categories, insight text, or scheme URLs, and no coarse aggregates.
 
 import catalog from "../schemas/check-catalog.json" with { type: "json" };
 import { BUDGET, computeMode } from "./report-budget.js";
 
 export const RETENTION_DAYS = 90; // the longest retention; report-budget.js shortens it when the budget fills
+
+// Reasons the catalog scores at 0 points are info rows, not tells, so the tell counts leave them out.
+export const INFO_REASONS = new Set(
+  catalog.checks.flatMap((check) => check.reasons || []).filter((reason) => reason.points === 0).map((reason) => reason.id)
+);
 export const COLLECT_HEADER = "x-tells-collect";
 export const RUN_HEADER = "x-tells-run";
 

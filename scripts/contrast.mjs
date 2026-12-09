@@ -1,5 +1,6 @@
 // WCAG 2.1 contrast of the colour tokens in public/styles.css, in both colour schemes and inside
-// the dispatch card (near-black in both themes, so it carries the dark tokens).
+// the dispatch card (near-black in both themes, so it carries the dark tokens) and the paper card
+// (cream in both themes, so it carries the light tokens).
 // tests/contrast.test.js asserts on these numbers; run `pnpm contrast` to print them.
 //
 // Text needs 4.5:1; icons and other graphics need 3:1. The surfaces are the backgrounds the text
@@ -87,10 +88,16 @@ function surfaces(table) {
 // The dispatch card's own fill comes from cards.css (--near-black in both themes).
 const dispatch = { ...surfaces(dark), "card-dispatch": resolve("near-black", dark) };
 
+// The paper card is cream in both themes (cards.css) and carries the light token
+// set in styles.css; check its text tokens on the cream fill, so a dark-theme
+// token can never leak into it again (the low-contrast contribute heading).
+const paper = { ...dark, ...tokens(block(css, ".card-paper {")) };
+
 export const SCHEMES = [
   { name: "dark", table: dark, surfaces: surfaces(dark) },
   { name: "light", table: light, surfaces: surfaces(light) },
-  { name: "dispatch card (both themes)", table: dark, surfaces: { "card-dispatch": dispatch["card-dispatch"] } }
+  { name: "dispatch card (both themes)", table: dark, surfaces: { "card-dispatch": dispatch["card-dispatch"] } },
+  { name: "paper card (both themes)", table: paper, surfaces: { "card-paper": resolve("cream", paper) } }
 ];
 
 export function contrastTable(names) {
